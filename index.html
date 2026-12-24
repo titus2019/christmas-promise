@@ -205,6 +205,7 @@ async function loadBible(){
   if(failed.length)throw new Error('以下经文文件未能载入（'+failed.length+'卷）：'+failed.join('；'));
   if(result.length!==totalExpected)throw new Error('经文总数校验异常：应有'+totalExpected.toLocaleString()+'节，实际'+result.length.toLocaleString()+'节');
   allVerses=result;
+   if(!last){card.classList.add('placeholder');const cv=card.querySelector('.verse'),cr=card.querySelector('.ref'),cb=card.querySelector('.blessing');if(cv)cv.textContent='经文已准备好';if(cr)cr.textContent='66卷 · 31,103节';if(cb)cb.textContent='整本圣经已经载入，安静片刻，点击下方按钮抽取一段经文。'}
   status.textContent='和合本已准备就绪 · 66卷 · '+result.length.toLocaleString()+'节'+(cacheFailures.length?' · '+cacheFailures.length+'卷未写入离线缓存':' · 已保存到本机缓存');
   const alertTitle=document.getElementById('resourceAlertTitle');if(!alertTitle||alertTitle.textContent!=='首页背景图片')hideResourceAlert();
   return result;
