@@ -13,8 +13,15 @@ const required = [
   ['contextual study variation', html.includes('const getStudyBase=getStudy') && html.includes('Math.random()')],
   ['ready-card copy', html.includes('经文已准备好')],
   ['centered resource alert', html.includes('.resource-alert{position:fixed;z-index:1000;top:50%;left:50%')],
-  ['story disclaimer', html.includes('这是一段情境创作，不是圣经人物或真实见证。')]
-];
+  ['story disclaimer', html.includes('这是一段情境创作，不是圣经人物或真实见证。')],
+  ['full reflection snapshot persisted', html.includes('result:{verse:last,study:activeStudy,story:activeStory,welcome:activeWelcome}')],
+  ['saved reflection restored without regeneration', html.includes('saved.result||null') && html.includes('showVerse(saved.result?.verse||saved.verse,true,saved.result||null)')],
+  ['ready button updates after load', html.includes('function setBibleReadyUI()') && html.includes("btn.textContent='和合本已准备好 ✓'")],
+  ['prepare button compact', html.includes('class="pill prepare-btn"')],
+  ['draw button precedes verse card', html.indexOf('<button class="draw" id="draw">') < html.indexOf('id="card"')],
+  ['draw button uses concise copy', html.includes('✦　再抽一次　✦')],
+  ['resource modal forced to viewport center', html.includes('top:50vh!important;left:50vw!important') && html.includes('position:fixed!important')],
+  ['single draw button', (html.match(/<button class="draw"/g) || []).length === 1]];
 const failures = required.filter(([, ok]) => !ok).map(([name]) => name);
 if (failures.length) throw new Error('App regression checks failed: ' + failures.join(', '));
 console.log('Inline JavaScript syntax and app regression checks passed (' + scripts.length + ' script block(s), ' + required.length + ' assertions).');
