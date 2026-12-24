@@ -1,6 +1,54 @@
 # 圣诞应许之约
 
-一个可部署到 Netlify 与 GitHub Pages 的静态网页。页面主体与圣经数据在构建阶段一起打包发布，运行时不再从 jsDelivr / raw.githubusercontent.com 拉取经文。
+**线上网站：** https://titus2019.github.io/christmas-promise/
+
+一个静态圣经经文祝福抽签网页，使用 GitHub Pages 自动构建和发布。圣经数据与网页资源均保存在本仓库，运行时只从本站同源读取，不依赖第三方 CDN 才能显示核心内容。
+
+## 网站更新与部署（维护者操作）
+
+网站源码在 GitHub 仓库： https://github.com/titus2019/christmas-promise
+
+1. 打开仓库，进入需要修改的文件（例如 `index.html`、`assets/` 或 `data/books/`）。
+2. 修改后提交到 `main` 分支（Commit changes）。
+3. GitHub 会自动启动 **Actions → Deploy to GitHub Pages** 工作流。
+4. 等待 `build` 和 `deploy` 两个任务均显示绿色成功。
+5. 打开线上网站，使用浏览器强制刷新：Mac 按 `Command + Shift + R`，Windows 按 `Ctrl + F5`。
+
+**Pages 地址：** https://titus2019.github.io/christmas-promise/
+
+首次配置 Pages 时，在仓库 **Settings → Pages → Build and deployment** 中将 Source 设为 **GitHub Actions**。之后每次向 `main` 提交代码都会自动部署；也可以在 **Actions** 页面手动运行工作流。
+
+## 仓库结构
+
+- `index.html`：网页主体、交互和经文加载逻辑。
+- `assets/logo.svg`：网站 Logo。
+- `assets/christmas-hero.svg`：本地圣诞首页背景图。
+- `favicon.svg`：浏览器标签页图标。
+- `books.json`：66 卷书卷索引。
+- `data/books/*.jsonl`：66 卷逐节经文数据。
+- `scripts/build.sh`：将网页、经文和图片复制到 `public/` 并执行数据校验。
+- `scripts/validate-data.mjs`：构建时检查66卷及31,103节数据完整性。
+- `.github/workflows/pages.yml`：GitHub Pages 自动部署流程。
+
+## 本地构建与检查
+
+需要 Node.js 20 或更新版本：
+
+```bash
+bash scripts/build.sh
+```
+
+构建只使用仓库内文件，不再下载上游数据，也不需要 curl 或 unzip。成功后生成 `public/`；如缺少书卷或经文数量校验不通过，构建会中止。
+
+## 经文加载与故障保护
+
+- 网页打开后自动准备整本圣经；经文文件从本站 `books.json` 和 `data/books/` 加载。
+- 浏览器支持时会将逐卷数据保存到 IndexedDB，后续访问优先使用本机缓存。
+- 单个资源请求最多尝试 **20 次**；请求超时为7秒，失败后逐步等待再重试。
+- 最多并行读取 **6 卷**，避免大量并发请求拖慢设备。
+- HTTP 400、403、404 等明确的资源错误不做无意义重试；其他网络错误及可重试状态会自动重试。
+- 达到重试上限后，页面会显示失败的具体资源和原因，不会无限 loading，也不会把精选经文冒充整本圣经抽取结果。
+- 首页背景图与 Logo 均为仓库内的本地 SVG，不依赖外部图片站点；背景图另有内置备用图。
 
 ## 数据来源与许可
 
@@ -8,32 +56,10 @@
 
 > 数据来源：bible-cuv-dataset（1919 年和合本译文·圣经公会电子本字形），CC BY 4.0。
 
-本数据不是 1988 年《新标点和合本》。请同时阅读上游仓库的 `DEVIATIONS.md` 与数据许可说明。项目中的网页和构建代码暂未另行授予开源许可证；公开仓库不等于自动授予代码再利用许可。
-
-## 本地构建
-
-需要 Node.js、curl、unzip。
-
-```bash
-bash scripts/build.sh
-```
-
-构建会下载上游公开数据仓库，验证 66 卷及 31,103 节、逐卷文件与逐节 JSON 格式，再生成 `public/`。若下载或校验失败，构建会中止，不会发布缺卷的站点。
-
-## Netlify 部署
-
-1. 将本项目推送到自己的 GitHub **公开仓库**。
-2. 在 Netlify 选择 Add new site → Import an existing project，连接该仓库。
-3. Build command：`bash scripts/build.sh`；Publish directory：`public`。仓库根目录已有 `netlify.toml`，通常会自动识别。
-4. 部署完成后先检查 `/books.json` 与 `/data/books/GEN.jsonl` 是否能访问，再打开首页准备整本圣经。
-
-## GitHub Pages 备用站
-
-仓库内的 `.github/workflows/pages.yml` 会在推送 `main` 分支后自动构建并发布。首次需要在 GitHub 仓库 Settings → Pages → Build and deployment 中选择 **GitHub Actions**。
+本数据不是 1988 年《新标点和合本》。请同时阅读仓库中的 `DATASET-LICENSE.md` 与 `DEVIATIONS.md`。网页和构建代码的许可情况以仓库中的 `LICENSE` 为准。
 
 ## 注意
 
-- 全球 CDN 不保证中国大陆每个运营商、每个地区都稳定；必须实测。
-- 首次打开网页只显示页面，不会阻塞在完整经文下载上；点击抽取或“提前准备”时读取同源数据文件。
-- 完整数据文件约 21 MB 未压缩。构建平台发布的是静态资源，浏览器会按需读取各卷。
+- GitHub Pages 是静态托管服务，部署完成后可能需要浏览器强制刷新才能看到最新版本。
+- 不同网络环境访问 GitHub Pages 的速度可能不同；核心图片与经文文件已放入本站仓库。
 - `save` 用于下载 PNG；`share` 优先调用系统分享文件接口，不支持时回退为分享文字与链接。

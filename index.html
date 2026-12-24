@@ -120,8 +120,7 @@ function getStudy(v){
  ];
 }
 function showVerse(v){last=v;card.classList.remove('placeholder');card.innerHTML='<div class="card-frame"></div><div class="inside"><div class="small">✦ YOUR SCRIPTURE PROMISE ✦</div><div class="verse"></div><div class="ref"></div><p class="blessing"></p><div class="small" style="margin-top:20px">MERRY CHRISTMAS · 2026</div></div>';card.querySelector('.verse').textContent='“'+v.text+'”';card.querySelector('.ref').textContent=v.ref;card.querySelector('.blessing').textContent=v.blessing||'愿这段经文陪你走过今天。';const a=getStudy(v);document.getElementById('studyMeaning').textContent=a[0];document.getElementById('studyLife').textContent=a[1];document.getElementById('studyApply').textContent=a[2];document.getElementById('studyPrayer').textContent=a[3];document.getElementById('studyWelcome').textContent='无论你此刻带着喜乐、疲惫、盼望，还是说不清的心情来到这里，都可以先停一停。你不需要假装刚强，也不必急着找到答案。让我们一起回到神的话语。';document.getElementById('study').classList.remove('hidden');shareActions.classList.remove('hidden');count++;document.getElementById('count').textContent='累计抽取：'+count+' 次';draw.textContent='✦　再抽取一张　✦'}
-const DATASET='bible-cuv-dataset', DATA_VERSION='cuv-v1.0.0-bundled';
-const DATASET='bible-cuv-dataset', DATA_VERSION='cuv-v1.0.1-bundled';
+const DATASET='bible-cuv-dataset', DATA_VERSION='cuv-v1.0.2-bundled';
 const MIRRORS=[path=>new URL('./'+path,document.baseURI).href];
 let dbPromise=null;
 function openBibleDB(){
@@ -142,11 +141,28 @@ async function cacheGet(code){
 async function cachePut(code,verses){
  try{const db=await openBibleDB();if(!db)return false;return await Promise.race([new Promise(resolve=>{try{const tx=db.transaction('books','readwrite');tx.objectStore('books').put({code,version:DATA_VERSION,verses});tx.oncomplete=()=>resolve(true);tx.onerror=()=>resolve(false);tx.onabort=()=>resolve(false)}catch(e){resolve(false)}}),new Promise(resolve=>setTimeout(()=>resolve(false),2200))])}catch(e){return false}
 }
-async function fetchText(url,timeoutMs=12000){
- const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);
- try{const res=await fetch(url,{cache:'force-cache',mode:'same-origin',signal:controller.signal});if(!res.ok)throw new Error('HTTP '+res.status);return await res.text()}
- catch(e){throw new Error(e.name==='AbortError'?'请求超时（12秒）':(e.message||'网络请求失败'))}
- finally{clearTimeout(timer)}
+const MAX_REQUEST_ATTEMPTS=20, REQUEST_TIMEOUT_MS=7000, MAX_RETRY_DELAY_MS=1800;
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function fetchText(url,timeoutMs=REQUEST_TIMEOUT_MS){
+ let lastError='未知网络错误';
+ for(let attempt=1;attempt<=MAX_REQUEST_ATTEMPTS;attempt++){
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);
+  try{
+   const res=await fetch(url,{cache:'force-cache',mode:'same-origin',signal:controller.signal});
+   if(!res.ok){
+    lastError='HTTP '+res.status;
+    if(res.status===404||res.status===400||res.status===403)throw Object.assign(new Error(lastError),{permanent:true});
+    if(attempt<MAX_REQUEST_ATTEMPTS)throw new Error(lastError);
+    throw new Error(lastError);
+   }
+   return await res.text();
+  }catch(e){
+   lastError=e.name==='AbortError'?'请求超时（'+Math.round(timeoutMs/1000)+'秒）':(e.message||'网络请求失败');
+   if(e.permanent||attempt===MAX_REQUEST_ATTEMPTS)throw new Error(url+'：'+lastError+'（已尝试'+attempt+'/'+MAX_REQUEST_ATTEMPTS+'次）');
+  }finally{clearTimeout(timer)}
+  await sleep(Math.min(250*attempt,MAX_RETRY_DELAY_MS));
+ }
+ throw new Error(url+'：'+lastError+'（已达到'+MAX_REQUEST_ATTEMPTS+'次请求上限）');
 }
 async function fetchWithMirrors(path){
  const errors=[];for(const makeUrl of MIRRORS){const url=makeUrl(path);try{return await fetchText(url)}catch(e){errors.push(url+'：'+e.message)}}
@@ -162,14 +178,14 @@ async function loadBible(){
  loading=true;const result=[];
  try{
   status.textContent='正在读取本站经文索引…';
-  let manifestText=localStorage.getItem('promise-bible-books-cuv-v1.0.1');
-  if(!manifestText){manifestText=await fetchWithMirrors('books.json');try{localStorage.setItem('promise-bible-books-cuv-v1.0.1',manifestText)}catch(e){}}
+  let manifestText=null;try{manifestText=localStorage.getItem('promise-bible-books-cuv-v1.0.2')}catch(e){}
+  if(!manifestText){manifestText=await fetchWithMirrors('books.json');try{localStorage.setItem('promise-bible-books-cuv-v1.0.2',manifestText)}catch(e){}}
   books=JSON.parse(manifestText);
   if(!Array.isArray(books)||books.length!==66)throw new Error('书卷索引校验失败：应有66卷，实际'+(Array.isArray(books)?books.length:'不是数组'));
   const codes=new Set();for(const b of books){if(!b||typeof b.book_code!=='string'||!b.book_code||typeof b.book!=='string'||!Number.isInteger(Number(b.verses))||Number(b.verses)<=0||codes.has(b.book_code))throw new Error('书卷索引字段缺失或重复：'+(b&&b.book_code||'未知'));codes.add(b.book_code)}
   const totalExpected=books.reduce((n,b)=>n+Number(b.verses),0);let finished=0,failed=[],cacheFailures=[];
-  for(let i=0;i<books.length;i+=12){
-   const batch=books.slice(i,i+12);
+  for(let i=0;i<books.length;i+=6){
+   const batch=books.slice(i,i+6);
    const outcomes=await Promise.all(batch.map(async b=>{
     const code=b.book_code,name=b.book;
     let cached=null;try{cached=await cacheGet(code)}catch(e){}
@@ -184,7 +200,7 @@ async function loadBible(){
     }catch(e){return {code,name,error:e.message}}
    }));
    for(const o of outcomes){finished++;if(o.error)failed.push(o.name+'（'+o.code+'）：'+o.error);else{result.push(...o.rows);if(o.cached===false&&!o.cacheSaved)cacheFailures.push(o.code)}}
-   status.textContent='正在载入整本圣经：'+finished+'/66卷 · '+result.length.toLocaleString()+'节';
+   status.textContent='正在载入整本圣经：'+finished+'/66卷 · '+result.length.toLocaleString()+'节（单个文件最多请求20次，最多并行6卷）';
   }
   if(failed.length)throw new Error('以下经文文件未能载入（'+failed.length+'卷）：'+failed.join('；'));
   if(result.length!==totalExpected)throw new Error('经文总数校验异常：应有'+totalExpected.toLocaleString()+'节，实际'+result.length.toLocaleString()+'节');
