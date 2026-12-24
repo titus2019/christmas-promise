@@ -12,7 +12,7 @@ const required = [
   ['single mode-change listener', (html.match(/data-mode[^\n]*addEventListener/g) || []).length === 1],
   ['contextual study variation', html.includes('const getStudyBase=getStudy') && html.includes('Math.random()')],
   ['ready-card copy', html.includes('经文已准备好')],
-  ['centered resource alert', html.includes('.resource-alert{position:fixed;z-index:1000;top:50%;left:50%')],
+  ['centered resource alert', html.includes('top:50vh!important;left:50vw!important') && html.includes('position:fixed!important')],
   ['story disclaimer', html.includes('这是一段情境创作，不是圣经人物或真实见证。')],
   ['full reflection snapshot persisted', html.includes('result:{verse:last,study:activeStudy,story:activeStory,welcome:activeWelcome}')],
   ['saved reflection restored without regeneration', html.includes('saved.result||null') && html.includes('showVerse(saved.result?.verse||saved.verse,true,saved.result||null)')],
