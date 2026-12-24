@@ -16,5 +16,6 @@ if [[ -d "$ROOT/assets" ]]; then cp -R "$ROOT/assets" "$PUBLIC/assets"; fi
 if [[ -f "$ROOT/favicon.svg" ]]; then cp "$ROOT/favicon.svg" "$PUBLIC/favicon.svg"; fi
 cp "$ROOT/DATASET-LICENSE.md" "$PUBLIC/DATASET-LICENSE.md"
 cp "$ROOT/DEVIATIONS.md" "$PUBLIC/DEVIATIONS.md"
+node "$ROOT/scripts/check-inline-js.mjs" "$ROOT/index.html"
 node "$ROOT/scripts/validate-data.mjs" "$PUBLIC"
 echo "Build complete: published repository-local Bible dataset (66 books, 31,103 verses)."
