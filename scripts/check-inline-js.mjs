@@ -24,12 +24,12 @@ const studySandbox = {
 };
 vm.runInNewContext(studyHarness, studySandbox, { filename: file + '#study-check' });
 const studyResult = studySandbox.getStudy(studySandbox.bookRows[1]);
-if (!studyResult[0].includes('前一句：“前一句谈到安静等候。”') || !studyResult[0].includes('后一句：“你们要等候耶和华。”') || !studyResult[0].includes('观察角度')) {
+if (!studyResult[0].includes('前一句：“前一句谈到安静等候。”') || !studyResult[0].includes('后一句：“你们要等候耶和华。”') || !studyResult[0].includes('观察角度') || studyResult[1].length < 80 || /写下|列出|问问自己/.test(studyResult[1])) {
   throw new Error('Contextual study runtime check failed for a verse with neighbors');
 }
 studySandbox.bookRows = [{ text: '耶和华是我的牧者。', ref: '诗篇 23:1' }];
 const firstVerseStudy = studySandbox.getStudy(studySandbox.bookRows[0]);
-if (firstVerseStudy[0].includes('前一句：') || firstVerseStudy[0].includes('后一句：')) {
+if (firstVerseStudy[0].includes('前一句：') || firstVerseStudy[0].includes('后一句：') || firstVerseStudy[1].length < 80) {
   throw new Error('Contextual study runtime check failed at a chapter boundary');
 }
 const required = [
@@ -39,7 +39,8 @@ const required = [
   ['single pick function', (html.match(/async function pick\(/g) || []).length === 1],
   ['single full-Bible mode', !html.includes('data-mode') && !html.includes('精选应许') && html.includes('async function pick(){')],
   ['contextual study variation', html.includes('const getStudyBase=getStudy') && html.includes('Math.random()')],
-  ['reflection UI consolidates into an expanded gentle encouragement', !html.includes('经文解释 · 放回上下文') && !html.includes('给今天的你 · 安慰与盼望') && !html.includes('温柔劝勉 · 今天的一小步') && html.includes('<b>温柔劝勉</b>') && !html.includes('id=\"studyMeaning\"') && !html.includes('id=\"studyLife\"') && html.includes('activeStudy[1],activeStudy[2]')],
+  ['reflection shows substantive comfort without action framework', !html.includes('经文解释 · 放回上下文') && !html.includes('给今天的你 · 安慰与盼望') && !html.includes('温柔劝勉 · 今天的一小步') && html.includes('<b>温柔劝勉</b>') && !html.includes('id=\"studyMeaning\"') && !html.includes('id=\"studyLife\"') && html.includes('const specificComfort=') && html.includes('你仍然被珍惜、被陪伴') && html.includes('textContent=activeStudy[1]')],
+  ['removed welcome panel has no dangling DOM reference', !html.includes('id="studyWelcome"') && !html.includes("getElementById('studyWelcome')")],
   ['weighted one-book idle preload and verse draw', html.includes('scheduleBiblePreload()') && html.includes('requestIdleCallback') && html.includes('chooseRandomBook(catalog)') && html.includes('await fetchRandomVerse(message=>') && !html.includes('async function loadBible()')],
   ['unmatched verses use same-chapter context and varied reading lenses', html.includes('const context=(()=>{') && html.includes('前一句：') && html.includes('后一句：') && html.includes("key:'信靠'") && html.includes("key:'寻求'") && html.includes("key:'顺服与回应'") && html.includes('hasSpecificNote?base[0]')],
   ['network draw exposes live loading and retry states', html.includes('status.hidden=false;status.textContent=') && html.includes('网络较慢，正在重试') && html.includes('draw.setAttribute(\'aria-busy\',\'true\')') && html.includes('.draw.is-loading:after') && html.includes('抽取没有完成')],
@@ -48,7 +49,7 @@ const required = [
   ['centered resource alert', html.includes('top:50vh!important;left:50vw!important') && html.includes('position:fixed!important')],
   ['story disclaimer', html.includes('这是一段情境创作，不是圣经人物或真实见证。')],
   ['life reflection includes warm practical encouragement', html.includes('一步一步走，也是在前进') && html.includes('你现在的处境，不是你全部的故事') && html.includes('愿你领受从神来的安慰和勇气')],
-  ['full reflection snapshot persisted', html.includes('result:{verse:last,study:activeStudy,story:activeStory,welcome:activeWelcome}')],
+  ['full reflection snapshot persisted with versioned migration', html.includes('result:{verse:last,study:activeStudy,studyVersion:2,story:activeStory,welcome:activeWelcome}') && html.includes('snapshot.studyVersion===2?snapshot.study:getStudy(v)')],
   ['saved reflection restored without regeneration', html.includes('saved.result||null') && html.includes('showVerse(saved.result?.verse||saved.verse,true,saved.result||null)')],
   ['Bible readiness UI stays hidden', html.includes('id="status" aria-live="polite" hidden') && !html.includes('prepareBible') && !html.includes('和合本已准备好')],
   ['mobile save preview and explicit download', html.includes('长按图片保存到相册') && html.includes('downloadCard')],
