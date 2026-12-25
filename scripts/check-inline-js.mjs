@@ -11,6 +11,7 @@ for (let i = 0; i < scripts.length; i++) new vm.Script(scripts[i][1], { filename
 const required = [
   ['single showVerse function', (html.match(/function showVerse\(/g) || []).length === 1],
   ['redraw does not scroll viewport', !html.includes('scrollIntoView')],
+  ['redundant redraw and restore success toasts removed', !html.includes('新的经文已为你展开') && !html.includes('已为你完整恢复今天的经文记录')],
   ['single pick function', (html.match(/async function pick\(/g) || []).length === 1],
   ['single full-Bible mode', !html.includes('data-mode') && !html.includes('精选应许') && html.includes('async function pick(){try{')],
   ['contextual study variation', html.includes('const getStudyBase=getStudy') && html.includes('Math.random()')],
@@ -22,7 +23,7 @@ const required = [
   ['Bible readiness UI stays hidden', html.includes('id="status" aria-live="polite" hidden') && !html.includes('prepareBible') && !html.includes('和合本已准备好')],
   ['mobile save preview and explicit download', html.includes('长按图片保存到相册') && html.includes('downloadCard')],
   ['link sharing metadata', html.includes('property="og:title"') && html.includes('property="og:image"')],
-  ['share payload includes standalone URL and copy-link fallback', html.includes('const shareText=') && html.includes("message+'\\n\\n'+url") && html.includes('text:shareText,url') && html.includes('id="copyLink"') && html.includes("getElementById('copyLink').addEventListener")],
+  ['sharing button removed and labeled invitation link copied', !html.includes('id="share"') && !html.includes('navigator.share') && html.includes('id="copyLink"') && html.includes('【应许之约｜圣经祝福抽签】') && html.includes("getElementById('copyLink').addEventListener")],
   ['centered large notification', html.includes('left:50%;top:50%;bottom:auto') && html.includes('font-size:17px')],
   ['local centered QR in saved image', html.includes('./assets/promise-qr.svg') && html.includes('drawImage(qr,420,1300,360,360)') && html.includes('ctx.fillRect(0,0,c.width,c.height)') && html.includes('tree(130,315,.65)') && html.includes('bell(1070,350,.68)') && html.includes('deer(150,1110,.65)') && !html.includes('api.qrserver.com')],
   ['share card QR has transparent background and festive link art', !qrSvg.includes('<rect') && qrSvg.includes('fill="#f0d99f"') && shareCardSvg.includes('Friendly reindeer') && shareCardSvg.includes('Little Christmas tree')],
