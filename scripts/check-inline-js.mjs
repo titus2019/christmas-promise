@@ -19,6 +19,7 @@ const required = [
   ['Bible readiness UI stays hidden', html.includes('id="status" aria-live="polite" hidden') && !html.includes('prepareBible') && !html.includes('和合本已准备好')],
   ['mobile save preview and explicit download', html.includes('长按图片保存到相册') && html.includes('downloadCard')],
   ['link sharing metadata', html.includes('property="og:title"') && html.includes('property="og:image"')],
+  ['share payload includes URL in text and URL field', html.includes('const shareText=') && html.includes('打开应许之约：') && html.includes('text:shareText,url')],
   ['centered large notification', html.includes('left:50%;top:50%;bottom:auto') && html.includes('font-size:17px')],
   ['local centered QR in saved image', html.includes('./assets/promise-qr.svg') && html.includes('drawImage(qr,420,1250,360,360)') && !html.includes('api.qrserver.com')],
   ['preparation button removed', !html.includes('prepare-btn') && !html.includes('prepareBible')],
