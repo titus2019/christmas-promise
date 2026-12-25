@@ -9,6 +9,7 @@ if [[ ! -f "$ROOT/books.json" || ! -d "$ROOT/data/books" ]]; then
   exit 1
 fi
 touch "$PUBLIC/.nojekyll"
+node "$ROOT/scripts/generate-qr.mjs"
 cp "$ROOT/index.html" "$PUBLIC/index.html"
 cp "$ROOT/books.json" "$PUBLIC/books.json"
 cp -R "$ROOT/data/books" "$PUBLIC/data/books"
