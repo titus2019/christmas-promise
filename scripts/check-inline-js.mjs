@@ -39,6 +39,7 @@ const required = [
   ['single pick function', (html.match(/async function pick\(/g) || []).length === 1],
   ['single full-Bible mode', !html.includes('data-mode') && !html.includes('精选应许') && html.includes('async function pick(){')],
   ['contextual study variation', html.includes('const getStudyBase=getStudy') && html.includes('Math.random()')],
+  ['reflection UI consolidates into an expanded gentle encouragement', !html.includes('经文解释 · 放回上下文') && !html.includes('给今天的你 · 安慰与盼望') && !html.includes('温柔劝勉 · 今天的一小步') && html.includes('<b>温柔劝勉</b>') && !html.includes('id=\"studyMeaning\"') && !html.includes('id=\"studyLife\"') && html.includes('activeStudy[1],activeStudy[2]')],
   ['weighted one-book idle preload and verse draw', html.includes('scheduleBiblePreload()') && html.includes('requestIdleCallback') && html.includes('chooseRandomBook(catalog)') && html.includes('await fetchRandomVerse(message=>') && !html.includes('async function loadBible()')],
   ['unmatched verses use same-chapter context and varied reading lenses', html.includes('const context=(()=>{') && html.includes('前一句：') && html.includes('后一句：') && html.includes("key:'信靠'") && html.includes("key:'寻求'") && html.includes("key:'顺服与回应'") && html.includes('hasSpecificNote?base[0]')],
   ['network draw exposes live loading and retry states', html.includes('status.hidden=false;status.textContent=') && html.includes('网络较慢，正在重试') && html.includes('draw.setAttribute(\'aria-busy\',\'true\')') && html.includes('.draw.is-loading:after') && html.includes('抽取没有完成')],
