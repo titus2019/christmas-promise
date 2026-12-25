@@ -24,6 +24,7 @@ const required = [
   ['preparation button removed', !html.includes('prepare-btn') && !html.includes('prepareBible')],
   ['draw button precedes verse card', html.indexOf('<button class="draw" id="draw">') < html.indexOf('id="card"')],
   ['draw button uses concise copy', html.includes('✦　再抽一次　✦')],
+  ['draw button is wired to pick handler', (html.match(/draw\.addEventListener\(['\"]click['\"],pick\)/g) || []).length === 1],
   ['resource modal forced to viewport center', html.includes('top:50vh!important;left:50vw!important') && html.includes('position:fixed!important')],
   ['single draw button', (html.match(/<button class="draw"/g) || []).length === 1]];
 const failures = required.filter(([, ok]) => !ok).map(([name]) => name);

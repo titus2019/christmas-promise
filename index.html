@@ -218,6 +218,7 @@ function showVerse(v,restore=false,snapshot=null){
  saveDailyVerse();
 }
 async function pick(){try{draw.disabled=true;draw.textContent='正在准备整本圣经…';const v=await loadBible();showVerse(v[Math.floor(Math.random()*v.length)]);notify('新的经文已为你展开')}catch(e){status.textContent='整本圣经暂时不可用：'+e.message;showResourceAlert('整本圣经暂时无法载入',e.message+'。请检查网络后点击「提前检查并准备整本和合本」重试。')}finally{draw.disabled=false;draw.textContent=last?'✦　再抽一次　✦':'✦　开启祝福卡片　✦'}}
+draw.addEventListener('click',pick);
 document.getElementById('copy').addEventListener('click',async()=>{if(!last)return;const t=`${last.text}\n—— ${last.ref}\n${last.blessing||'愿这段经文陪你走过今天。'}`;try{await navigator.clipboard.writeText(t);status.textContent='经文已复制，可以粘贴分享。';notify('经文复制成功')}catch(e){prompt('请复制以下经文',t);notify('浏览器未能自动复制，请手动复制','error')}});
 
 
