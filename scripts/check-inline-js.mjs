@@ -9,6 +9,29 @@ const shareIconPng = fs.readFileSync(new URL('../assets/share-icon.png', import.
 const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
 if (!scripts.length) throw new Error('No inline JavaScript found in ' + file);
 for (let i = 0; i < scripts.length; i++) new vm.Script(scripts[i][1], { filename: file + '#script-' + (i + 1) });
+const studyStart = scripts[0][1].indexOf('const getStudyBase=getStudy;');
+const studyEnd = scripts[0][1].indexOf('function showVerse(', studyStart);
+const studyHarness = scripts[0][1].slice(studyStart, studyEnd);
+const studySandbox = {
+  window: {},
+  bookRows: [
+    { text: '前一句谈到安静等候。', ref: '诗篇 27:13' },
+    { text: '我要寻求耶和华。', ref: '诗篇 27:14' },
+    { text: '你们要等候耶和华。', ref: '诗篇 27:15' },
+  ],
+  getStudy: () => ['这节经文的专门背景说明还在整理中。', '', '', ''],
+  getStudyBase: () => ['这节经文的专门背景说明还在整理中。', '', '', ''],
+};
+vm.runInNewContext(studyHarness, studySandbox, { filename: file + '#study-check' });
+const studyResult = studySandbox.getStudy(studySandbox.bookRows[1]);
+if (!studyResult[0].includes('前一句：“前一句谈到安静等候。”') || !studyResult[0].includes('后一句：“你们要等候耶和华。”') || !studyResult[0].includes('观察角度')) {
+  throw new Error('Contextual study runtime check failed for a verse with neighbors');
+}
+studySandbox.bookRows = [{ text: '耶和华是我的牧者。', ref: '诗篇 23:1' }];
+const firstVerseStudy = studySandbox.getStudy(studySandbox.bookRows[0]);
+if (firstVerseStudy[0].includes('前一句：') || firstVerseStudy[0].includes('后一句：')) {
+  throw new Error('Contextual study runtime check failed at a chapter boundary');
+}
 const required = [
   ['single showVerse function', (html.match(/function showVerse\(/g) || []).length === 1],
   ['redraw does not scroll viewport', !html.includes('scrollIntoView')],
@@ -16,7 +39,9 @@ const required = [
   ['single pick function', (html.match(/async function pick\(/g) || []).length === 1],
   ['single full-Bible mode', !html.includes('data-mode') && !html.includes('精选应许') && html.includes('async function pick(){')],
   ['contextual study variation', html.includes('const getStudyBase=getStudy') && html.includes('Math.random()')],
-  ['weighted one-book idle preload and verse draw', html.includes('scheduleBiblePreload()') && html.includes('requestIdleCallback') && html.includes('chooseRandomBook(catalog)') && html.includes('await fetchRandomVerse()') && !html.includes('async function loadBible()')],
+  ['weighted one-book idle preload and verse draw', html.includes('scheduleBiblePreload()') && html.includes('requestIdleCallback') && html.includes('chooseRandomBook(catalog)') && html.includes('await fetchRandomVerse(message=>') && !html.includes('async function loadBible()')],
+  ['unmatched verses use same-chapter context and varied reading lenses', html.includes('const context=(()=>{') && html.includes('前一句：') && html.includes('后一句：') && html.includes("key:'信靠'") && html.includes("key:'寻求'") && html.includes("key:'顺服与回应'") && html.includes('hasSpecificNote?base[0]')],
+  ['network draw exposes live loading and retry states', html.includes('status.hidden=false;status.textContent=') && html.includes('网络较慢，正在重试') && html.includes('draw.setAttribute(\'aria-busy\',\'true\')') && html.includes('.draw.is-loading:after') && html.includes('抽取没有完成')],
   ['daily verse cache clears at local midnight', html.includes('next.setHours(24,0,0,0)') && html.includes('clearExpiredDailyVerse()') && html.includes("localStorage.removeItem('promise-daily-record')")],
   ['full Bible is not stored locally', html.includes("cache:'no-store'") && html.includes("indexedDB.deleteDatabase('promise-bible-cache')") && !html.includes('cachePut(')],
   ['centered resource alert', html.includes('top:50vh!important;left:50vw!important') && html.includes('position:fixed!important')],
