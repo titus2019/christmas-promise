@@ -24,7 +24,7 @@ const studySandbox = {
 };
 vm.runInNewContext(studyHarness, studySandbox, { filename: file + '#study-check' });
 const studyResult = studySandbox.getStudy(studySandbox.bookRows[1]);
-if (!studyResult[0].includes('前一句：“前一句谈到安静等候。”') || !studyResult[0].includes('后一句：“你们要等候耶和华。”') || !studyResult[0].includes('观察角度') || studyResult[1].length < 80 || /写下|列出|问问自己/.test(studyResult[1])) {
+if (!studyResult[0].includes('前一句：“前一句谈到安静等候。”') || !studyResult[0].includes('后一句：“你们要等候耶和华。”') || !studyResult[0].includes('观察角度') || studyResult[1].length < 150 || studyResult[3].length < 100 || /写下|列出|问问自己/.test(studyResult[1])) {
   throw new Error('Contextual study runtime check failed for a verse with neighbors');
 }
 studySandbox.bookRows = [{ text: '耶和华是我的牧者。', ref: '诗篇 23:1' }];
@@ -47,9 +47,9 @@ const required = [
   ['daily verse cache clears at local midnight', html.includes('next.setHours(24,0,0,0)') && html.includes('clearExpiredDailyVerse()') && html.includes("localStorage.removeItem('promise-daily-record')")],
   ['full Bible is not stored locally', html.includes("cache:'no-store'") && html.includes("indexedDB.deleteDatabase('promise-bible-cache')") && !html.includes('cachePut(')],
   ['centered resource alert', html.includes('top:50vh!important;left:50vw!important') && html.includes('position:fixed!important')],
-  ['story disclaimer', html.includes('这是一段情境创作，不是圣经人物或真实见证。')],
+  ['story disclaimer and concrete daily scenes', html.includes('这是虚构的生活情境，不是圣经人物或真实见证。') && html.includes('检查单被他折了两次') && html.includes('姐姐回了个“好”')],
   ['life reflection includes warm practical encouragement', html.includes('一步一步走，也是在前进') && html.includes('你现在的处境，不是你全部的故事') && html.includes('愿你领受从神来的安慰和勇气')],
-  ['full reflection snapshot persisted with versioned migration', html.includes('result:{verse:last,study:activeStudy,studyVersion:2,story:activeStory,welcome:activeWelcome}') && html.includes('snapshot.studyVersion===2?snapshot.study:getStudy(v)')],
+  ['longer comfort and prayer with versioned reflection migration', html.includes('studyVersion:3,story:activeStory') && html.includes('snapshot.studyVersion===3') && html.includes('奉主耶稣的名祷告，阿们。') && html.includes('const prayers={') && html.includes('const endings={')],
   ['saved reflection restored without regeneration', html.includes('saved.result||null') && html.includes('showVerse(saved.result?.verse||saved.verse,true,saved.result||null)')],
   ['Bible readiness UI stays hidden', html.includes('id="status" aria-live="polite" hidden') && !html.includes('prepareBible') && !html.includes('和合本已准备好')],
   ['mobile save preview and explicit download', html.includes('长按图片保存到相册') && html.includes('downloadCard')],

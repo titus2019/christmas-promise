@@ -183,19 +183,43 @@ getStudy=function(v){
  {key:'忠心与服事',pattern:/服事|作工|工作|劳碌|托付|管家|忠心|收成|撒种/,reading:'圣经谈工作与服事时，常把日常责任放在神面前；人的价值不只由产出或成败决定。',comfort:["你的价值不是由做了多少、做得多好决定的。即使今天只能承担一点点，也不代表你不够好。愿你在忠心付出的同时记得，自己也需要被照顾；在神面前，你不必一直忙碌、一直证明，才能得到安息和爱。","如果你已经累到快要撑不住，愿你知道休息不是辜负托付。神看见你默默承担的部分，也知道你有限。你可以停一停，可以接受别人的帮助；被照顾并不会抹去你曾付出的爱与忠心。"],action:['挑一件今天最重要的责任专心完成，并为休息留出真实时间。','感谢一位默默承担的人，也检查自己是否需要请求协助。']}
  ];
  const hit=themes.find(x=>x.pattern.test(t)),choose=a=>a[Math.floor(Math.random()*a.length)];
- const comfort=specificComfort[v.ref]||(hit?choose(hit.comfort):choose(['你不必把每件事都独自扛住。神知道你没有说出口的疲惫，也看见你已经尽力走到这里。愿你在祂的看顾中得到一点安稳，知道即使今天很难，你仍然被珍惜、被陪伴。','有些日子没有答案，也没有明显的改变，但这不代表你被遗忘。愿神在你看不清前路时仍作你的依靠，在你觉得自己没有力气时扶持你。你可以慢慢来，祂仍与你同在。','你现在的处境并不是你全部的故事。软弱不使你失去价值，暂时走得慢也不等于失败。愿你在神的爱里重新得一点力量，带着被珍惜的心走过今天。']));
+ let comfort=specificComfort[v.ref]||(hit?choose(hit.comfort):choose(['你不必把每件事都独自扛住。神知道你没有说出口的疲惫，也看见你已经尽力走到这里。愿你在祂的看顾中得到一点安稳，知道即使今天很难，你仍然被珍惜、被陪伴。','有些日子没有答案，也没有明显的改变，但这不代表你被遗忘。愿神在你看不清前路时仍作你的依靠，在你觉得自己没有力气时扶持你。你可以慢慢来，祂仍与你同在。','你现在的处境并不是你全部的故事。软弱不使你失去价值，暂时走得慢也不等于失败。愿你在神的爱里重新得一点力量，带着被珍惜的心走过今天。']));
  const context=(()=>{if(!Array.isArray(bookRows)||!bookRows.length)return null;const index=bookRows.findIndex(row=>row.ref===v.ref);if(index<0)return null;const chapter=(v.ref.match(/\s(\d+):\d+$/)||[])[1];const same=row=>!!row&&((row.ref.match(/\s(\d+):\d+$/)||[])[1]===chapter);return {before:same(bookRows[index-1])?bookRows[index-1].text:'',after:same(bookRows[index+1])?bookRows[index+1].text:''}})();
  const quote=s=>{s=(s||'').trim();return s.length>54?s.slice(0,54)+'…':s};
  const hasSpecificNote=base[0]&&!base[0].startsWith('这节经文的专门背景说明还在整理中');
  const contextLine=context?[context.before&&'前一句：“'+quote(context.before)+'”',context.after&&'后一句：“'+quote(context.after)+'”'].filter(Boolean).join('；'):'请连读本章前后文，留意说话者、对象与当时处境';
  const meaning=hasSpecificNote?base[0]:`上下文线索：${contextLine}。把本节放回这些句子中读，避免把单节抽离成对个人未来的保证。${hit?'观察角度（'+hit.key+'）：'+hit.reading:'先留意经文正在描述什么、对谁说，以及它要求读者如何回应。'}`;
  window.__studyWelcomeText=choose(['今天不用把所有事都想明白。愿神的话提醒你：你可以带着疲惫继续走，也可以停下来休息；一步一步走，也是在前进。','你现在的处境，不是你全部的故事。愿这段经文给你一点光，让你在难的时候仍看见下一步，在平常日子也记得自己被珍爱。','也许改变还没发生，但你愿意诚实面对、愿意再走一小步，本身就很宝贵。愿你领受从神来的安慰和勇气。','请给自己一点恩典：有些日子能完成一件小事，有些日子只要好好喘口气。愿这段经文陪你，不催促你，也不让你独自承担。']);
- return [meaning,comfort,'',choose(['亲爱的天父，求你帮助我按着上下文认识你的话，不只寻找自己想听的，也愿意领受真理的安慰与提醒。阿们。','主啊，照顾我真实的处境，赐我理解经文的光，也赐我今天能实践的一点勇气。阿们。','天父，求你使我不只听道，也愿意行道；在安慰中得力量，在提醒中愿意归正。阿们。'])];
+ const endings={
+  '信靠':'你不必今天就弄清所有答案，也不需要独自承担结果。若身边有可信任的人，愿你让他知道你正在经历什么；主的陪伴也常借着具体的关心临到。',
+  '寻求':'你不必因答案还没出现就怀疑自己。可以继续祷告，也可以把难处告诉可信任的人，一起把眼前的事实看清；神的带领不排斥耐心和实际帮助。',
+  '顺服与回应':'若过去有做得不好的地方，愿你不被羞耻困住。你仍可以重新选择诚实、求和或设立界限；神的怜悯不是催你证明自己，而是给你回转的路。',
+  '盼望与等候':'暂时看不见进展时，先照顾好今天的自己也很重要。愿你有可以说真话的陪伴，有休息的空间；盼望不要求你假装不累，主仍在这段日子里与你同在。',
+  '智慧与分辨':'不用急着给自己定罪，也不必一个人反复猜测。愿你有时间核对事实，有可信任的人可以商量；当你只能看见下一步时，神仍能在那一步与你同行。',
+  '安慰与哀伤':'愿你不被催着赶快好起来。今天能吃一点、睡一会儿，或告诉一个人“我现在很难”，都已经值得被温柔看待；你的痛苦有人可以陪你承受。',
+  '爱与怜悯':'你也在神的爱中，照顾自己并不是自私。关系若需要时间、道歉或界限，都可以慢慢处理；愿你遇见诚实而安全的陪伴，不必用沉默证明爱。',
+  '勇气与行动':'勇气不必很大，有时只是把真实情况说出来，或接受别人陪你去面对。愿你不靠逞强证明价值；神的同在也在这些很小、很实际的时刻扶住你。',
+  '感恩与领受':'若今天实在找不到值得感谢的事，也不用逼自己说漂亮的话。愿你先被允许诚实，等心里有一点余地时，再慢慢辨认仍在身边的善意与供应。'
+ };
+ comfort+=' '+(hit?endings[hit.key]:'你不必今天就解决所有问题，也不用把疲惫藏起来。若有可以分担的人，愿你开口让他知道；在等待和行动之间，主仍陪你走这一段。');
+ const prayers={
+  '信靠':'亲爱的天父，我把眼前的担心和还没有答案的事带到你面前。我承认自己有限，求你扶住我，不让我被害怕牵着走。也求你赐我分辨力，让我做好今天该做的事，并在不能掌控的事上学习交托。求你借着可信任的人陪伴我，使我记得自己没有被撇下。奉主耶稣的名祷告，阿们。',
+  '寻求':'亲爱的天父，我现在有些迷茫，求你帮助我安静下来，认真听你的话，也诚实看见现实。若我急着要一个答案，求你给我耐心；若我忽略了该承担的事，求你提醒我。求你预备合适的陪伴和劝告，使我不必独自摸索。奉主耶稣的名祷告，阿们。',
+  '顺服与回应':'天父，求你帮助我听见真理，也给我愿意回应的心。若我做错了，求你使我能承认并重新开始；若我面对不合宜的要求，求你给我勇气和智慧守住界限。愿我不是出于惧怕或羞耻，而是在你的爱里学习行正直的路。奉主耶稣的名祷告，阿们。',
+  '盼望与等候':'天父，漫长的等待让我疲惫，求你接住我的失望，不要让我为了显得刚强而否认心里的难过。求你赐我今天所需的力量、休息和陪伴；当未来仍不清楚时，帮助我忠心走好眼前的一段。愿你的盼望在我看不见时仍托住我。奉主耶稣的名祷告，阿们。',
+  '智慧与分辨':'亲爱的主，求你赐我清醒和智慧，使我不被一时的慌乱推着作决定。帮助我看清事实，听取诚实的劝告，也看见自己的责任与限度。若前面的路还不明朗，求你给我足够的光走好今天这一步，并保守我的心有平安。阿们。',
+  '安慰与哀伤':'亲爱的天父，你知道我此刻的痛和疲惫。求你不要让我孤单承受，求你安慰我，也预备真实、可靠的人来陪伴和帮助我。赐我力量照顾好今天的身体和心；当我说不出完整的祷告时，求你仍然明白我的眼泪。奉主耶稣的名祷告，阿们。',
+  '爱与怜悯':'天父，求你安慰我受伤的地方，也帮助我以诚实和温柔面对关系。求你赐我勇气表达真实感受，智慧设立合宜的界限；若有可以修复的地方，求你引导双方走向尊重与和好。也求你提醒我，我同样值得被珍惜。奉主耶稣的名祷告，阿们。',
+  '勇气与行动':'主啊，我承认自己会害怕。求你与我同在，赐我面对今天的勇气，也让我知道何时该停下来、何时该向人求助。求你保守我不靠逞强证明自己，帮助我在你的扶持中走好眼前这一步。奉主耶稣的名祷告，阿们。',
+  '感恩与领受':'亲爱的天父，求你接纳我此刻真实的心情，不让我被“必须感恩”的压力压住。若我暂时看不见恩典，求你先安慰我、供应我；当我有余力时，也帮助我记得那些曾扶持我的人和事。愿我领受你的爱，也学习把善意带给别人。奉主耶稣的名祷告，阿们。'
+ };
+ const prayer=hit?prayers[hit.key]:'亲爱的天父，感谢你认识我的处境，也知道我没有说出口的担心。求你帮助我按着上下文领受这段经文，不把它变成对未来的保证，也不忽略其中的安慰和提醒。求你赐我今天需要的耐心、勇气和实际帮助；若我觉得孤单，求你借着可信任的人陪伴我。愿我在你的爱里慢慢得力，走好眼前的一步。奉主耶稣的名祷告，阿们。';
+ return [meaning,comfort,'',prayer];
 };
 function showVerse(v,restore=false,snapshot=null){
  last=v;card.classList.remove('placeholder','is-changing');card.innerHTML='<div class="card-frame"></div><div class="inside"><div class="small">✦ YOUR SCRIPTURE PROMISE ✦</div><div class="verse"></div><div class="ref"></div><p class="blessing"></p><div class="small" style="margin-top:20px">MERRY CHRISTMAS · 2026</div></div>';requestAnimationFrame(()=>card.classList.add('is-changing'));
  card.querySelector('.verse').textContent='“'+v.text+'”';card.querySelector('.ref').textContent=v.ref;card.querySelector('.blessing').textContent=v.blessing||'愿这段经文陪你走过今天。';
- if(snapshot&&Array.isArray(snapshot.study)&&snapshot.study.length===4){activeStudy=snapshot.studyVersion===2?snapshot.study:getStudy(v);activeStory=snapshot.story||storyFor(v);activeWelcome=snapshot.welcome||'愿你带着真实的心回到神的话语面前。'}
+ if(snapshot&&Array.isArray(snapshot.study)&&snapshot.study.length===4){const current=snapshot.studyVersion===3;activeStudy=current?snapshot.study:getStudy(v);activeStory=current?(snapshot.story||storyFor(v)):storyFor(v);activeWelcome=current?(snapshot.welcome||'愿你带着真实的心回到神的话语面前。'):(window.__studyWelcomeText||'愿你带着真实的心回到神的话语面前。')}
  else{activeStudy=getStudy(v);activeStory=storyFor(v);activeWelcome=window.__studyWelcomeText||'愿你带着真实的心回到神的话语面前。'}
  document.getElementById('studyApply').textContent=activeStudy[1];document.getElementById('studyPrayer').textContent=activeStudy[3];
  document.getElementById('studyStory').textContent=activeStory;
@@ -215,8 +239,8 @@ function hideResourceAlert(){const box=document.getElementById('resourceAlert');
 let toastTimer=null;
 function notify(message,type='success'){const el=document.getElementById('toast');if(!el)return;el.textContent=message;el.className='toast show'+(type==='error'?' error':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
 function todayKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-function saveDailyVerse(){if(!last||!activeStudy)return;try{localStorage.setItem('promise-daily-record',JSON.stringify({date:todayKey(),verse:last,count,result:{verse:last,study:activeStudy,studyVersion:2,story:activeStory,welcome:activeWelcome}}));localStorage.setItem('promise-draw-count',String(count))}catch(e){}}
-function storyFor(v){const t=v.text||'',r=v.ref||'';const ps=[{k:['惧怕','害怕','惊惶','惧'],s:'一个人站在医院走廊外，手机里有几条未回复的信息。他不知道明天会怎样，只能先坐下来，给信任的人打个电话。问题没有立刻消失，但他不再独自承受。信心有时不是不害怕，而是在害怕中仍愿意寻求帮助。'},{k:['忧虑','挂虑','明天','吃什么'],s:'一位母亲深夜还在计算下个月的开支。她把账目写下来，决定明天找人商量，而不是继续在黑暗里责备自己。交托不是放弃责任，是不让忧虑成为生命的主人。'},{k:['爱','彼此','怜悯','饶恕'],s:'两个人冷战了几天，其中一个终于说：“我愿意听你把话说完。”这不代表伤害被抹去，却让关系有机会从诚实开始。爱不是纵容伤害，而是在真理里寻求修复。'},{k:['等候','忍耐','盼望','时候'],s:'一颗种子埋在土里很久，表面看不见变化。园丁仍按时浇水，也不把它挖出来催促。人的生命也有这样的季节：看不见结果时，仍可以忠心照顾今天该做的事。'},{k:['帮助','扶持','力量','软弱'],s:'一个人连续忙碌后终于承认自己撑不住，向同事说明情况，也接受家人的照顾。他发现求助并不丢脸，反而让自己重新有力量面对该承担的责任。'},{k:['道路','引导','智慧','选择'],s:'站在岔路口的人没有立刻得到答案。他把事实写下来，向成熟的朋友请教，也安静祷告。第二天，他先走了眼前最清楚的一步。方向常在忠心行走中逐渐明朗。'}];const p=ps.find(x=>x.k.some(k=>t.includes(k)));const context=/诗篇/.test(r)?'祷告与敬拜':/箴言|传道书/.test(r)?'日常选择与智慧':/马太|马可|路加|约翰福音/.test(r)?'耶稣的教导与门徒生活':/罗马书|哥林多|加拉太|以弗所|腓立比|歌罗西/.test(r)?'教会生活与信仰实践':'信仰与现实生活';return (p?p.s:'一位普通人在'+context+'的日常里遇见难处。他很想立刻得到答案，却先停下来，把这段经文读了两遍，再想一想自己能诚实回应的那一步。事情没有因此瞬间变简单，但他开始不再只凭情绪作决定，也愿意向神和可信任的人寻求帮助。')+'\n\n这是一段情境创作，不是圣经人物或真实见证。'}
+function saveDailyVerse(){if(!last||!activeStudy)return;try{localStorage.setItem('promise-daily-record',JSON.stringify({date:todayKey(),verse:last,count,result:{verse:last,study:activeStudy,studyVersion:3,story:activeStory,welcome:activeWelcome}}));localStorage.setItem('promise-draw-count',String(count))}catch(e){}}
+function storyFor(v){const t=v.text||'';const scenes=[{k:/惧怕|害怕|惊惶|疾病|医治|患难/,s:'检查单被他折了两次，塞进外套口袋。等叫号时，他给姐姐发了句“你有空陪我来一趟吗”，又盯着屏幕看了很久。医生说下周复查，他才发现手心一直是湿的。回家的公交很挤，他靠窗站着，没想出什么大道理，只记得姐姐回了个“好”。'},{k:/忧虑|挂虑|钱财|吃什么|明天/,s:'她在餐桌边摊开缴费单，旁边是孩子没写完的作业。计算器按错了几次，她把笔放下，给丈夫发消息问今晚能不能早点回来一起看。汤在锅里咕嘟着，她先去把火关小了。'},{k:/爱|彼此|怜悯|饶恕|和睦/,s:'兄妹俩因为父亲的安排闹得不愉快，几天没说话。周六早上，妹妹把一袋刚买的橘子放在门口，消息只写了“爸的药我拿到了”。哥哥回了一个“收到”，过了一会儿又补上：“晚上我去替你。”'},{k:/等候|忍耐|盼望|时候|应许/,s:'面试结束后，他把手机放在桌上，隔几分钟就拿起来看一次。邮件一直没来。他去楼下买了碗面，回来把明天要交的表格填完。屏幕亮起来时只是天气提醒，他叹了口气，把手机翻过去继续做事。'},{k:/帮助|扶持|力量|软弱/,s:'她在办公室盯着同一封邮件看了半天，脑子里一句话也拼不出来。最后她走到主管桌边，说：“我今天状态不太好，能不能把这份东西明早交？”说完她有点不好意思。主管看了看日程，说：“可以，先回去休息吧。”'},{k:/道路|引导|智慧|选择/,s:'他把两份工作机会的条件写在旧信封背面，写到一半发现自己最担心的不是工资，是父亲看病时谁能搭把手。那晚他没做决定，只给朋友打了个电话，把这个没好意思说出口的顾虑讲了出来。'},{k:/祷告|寻求|呼求|求问/,s:'孩子睡着以后，她没开灯，在厨房坐了一会儿。祷告只说到“主啊，今天真的很累”，后面就接不上了。水壶响了，她给自己倒了杯温水，窗外有人骑车经过，车铃响了两声。'},{k:/感恩|感谢|赞美|供应/,s:'老周下班时发现保温杯还在工位上，回去拿的时候，桌上多了一盒同事分的饼干。两个人平常也不常聊天，他在微信里说了声谢谢。对方回：“我妈寄多了。”他笑了一下，把饼干放进包里。'}];const picked=scenes.find(x=>x.k.test(t))||{s:'快到下班时，她才想起早上答应回一条消息。她在地铁站的长椅上坐下来，把耳机摘了，认真听完对方发来的语音。列车进站时，她还没想好怎么回答，就先回了一句：“我听见了，等我到家再跟你说。”'};return picked.s+'\n\n这是虚构的生活情境，不是圣经人物或真实见证。'}
 function cardCanvas(){
  return new Promise((resolve,reject)=>{
   if(!last)return reject(new Error('请先抽取一节经文'));
