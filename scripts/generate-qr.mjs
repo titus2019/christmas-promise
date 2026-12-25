@@ -94,7 +94,7 @@ for (let i = 0; i < 15; i++) {
 const quiet = 4, viewSize = size + quiet * 2;
 const pathData = [];
 for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (matrix[y][x]) pathData.push(`M${x + quiet} ${y + quiet}h1v1h-1z`);
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="450" height="450" viewBox="0 0 ${viewSize} ${viewSize}" shape-rendering="crispEdges"><rect width="${viewSize}" height="${viewSize}" fill="#fff"/><path d="${pathData.join('')}" fill="#102b25"/></svg>\n`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="450" height="450" viewBox="0 0 ${viewSize} ${viewSize}" shape-rendering="crispEdges"><path d="${pathData.join('')}" fill="#f0d99f"/></svg>\n`;
 const out = path.resolve('assets/promise-qr.svg');
 fs.writeFileSync(out, svg);
 console.log(`Generated ${out} (${size}×${size} modules, ${bytes.length} URL bytes).`);

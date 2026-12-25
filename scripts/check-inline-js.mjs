@@ -3,6 +3,8 @@ import vm from 'node:vm';
 const file = process.argv[2];
 if (!file) throw new Error('Usage: node check-inline-js.mjs <html-file>');
 const html = fs.readFileSync(file, 'utf8');
+const qrSvg = fs.readFileSync(new URL('../assets/promise-qr.svg', import.meta.url), 'utf8');
+const shareCardSvg = fs.readFileSync(new URL('../assets/share-card.svg', import.meta.url), 'utf8');
 const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
 if (!scripts.length) throw new Error('No inline JavaScript found in ' + file);
 for (let i = 0; i < scripts.length; i++) new vm.Script(scripts[i][1], { filename: file + '#script-' + (i + 1) });
@@ -21,7 +23,8 @@ const required = [
   ['link sharing metadata', html.includes('property="og:title"') && html.includes('property="og:image"')],
   ['share payload includes URL in text and URL field', html.includes('const shareText=') && html.includes('打开应许之约：') && html.includes('text:shareText,url')],
   ['centered large notification', html.includes('left:50%;top:50%;bottom:auto') && html.includes('font-size:17px')],
-  ['local centered QR in saved image', html.includes('./assets/promise-qr.svg') && html.includes('drawImage(qr,420,1250,360,360)') && !html.includes('api.qrserver.com')],
+  ['local centered QR in saved image', html.includes('./assets/promise-qr.svg') && html.includes('drawImage(qr,420,1300,360,360)') && html.includes('ctx.fillRect(0,0,c.width,c.height)') && html.includes('tree(130,315,.65)') && html.includes('bell(1070,350,.68)') && html.includes('deer(150,1110,.65)') && !html.includes('api.qrserver.com')],
+  ['share card QR has transparent background and festive link art', !qrSvg.includes('<rect') && qrSvg.includes('fill="#f0d99f"') && shareCardSvg.includes('Friendly reindeer') && shareCardSvg.includes('Little Christmas tree')],
   ['preparation button removed', !html.includes('prepare-btn') && !html.includes('prepareBible')],
   ['draw button precedes verse card', html.indexOf('<button class="draw" id="draw">') < html.indexOf('id="card"')],
   ['draw button uses concise copy', html.includes('✦　再抽一次　✦')],
