@@ -9,7 +9,7 @@ for (let i = 0; i < scripts.length; i++) new vm.Script(scripts[i][1], { filename
 const required = [
   ['single showVerse function', (html.match(/function showVerse\(/g) || []).length === 1],
   ['single pick function', (html.match(/async function pick\(/g) || []).length === 1],
-  ['single mode-change listener', (html.match(/data-mode[^\n]*addEventListener/g) || []).length === 1],
+  ['single full-Bible mode', !html.includes('data-mode') && !html.includes('精选应许') && html.includes('async function pick(){try{')],
   ['contextual study variation', html.includes('const getStudyBase=getStudy') && html.includes('Math.random()')],
   ['ready-card copy', html.includes('经文已准备好')],
   ['centered resource alert', html.includes('top:50vh!important;left:50vw!important') && html.includes('position:fixed!important')],
@@ -17,6 +17,8 @@ const required = [
   ['full reflection snapshot persisted', html.includes('result:{verse:last,study:activeStudy,story:activeStory,welcome:activeWelcome}')],
   ['saved reflection restored without regeneration', html.includes('saved.result||null') && html.includes('showVerse(saved.result?.verse||saved.verse,true,saved.result||null)')],
   ['ready button updates after load', html.includes('function setBibleReadyUI()') && html.includes("btn.textContent='和合本已准备好 ✓'")],
+  ['mobile save preview and explicit download', html.includes('长按图片保存到相册') && html.includes('downloadCard')],
+  ['link sharing metadata', html.includes('property="og:title"') && html.includes('property="og:image"')],
   ['prepare button compact', html.includes('class="pill prepare-btn"')],
   ['draw button precedes verse card', html.indexOf('<button class="draw" id="draw">') < html.indexOf('id="card"')],
   ['draw button uses concise copy', html.includes('✦　再抽一次　✦')],
