@@ -13,7 +13,7 @@
 <div class="status" id="status" aria-live="polite" hidden></div>
 <button class="draw" id="draw">✦　开启祝福卡片　✦</button>
 <div aria-live="polite" class="card placeholder" id="card"><div class="card-frame"></div><div class="inside"><div class="small">A PROMISE FROM SCRIPTURE</div><div class="verse">一份来自神话语的礼物</div><div class="ref">安静片刻，预备领受</div><p class="blessing">点击上方按钮，开启属于你的祝福卡片。</p></div></div>
-<div class="study hidden" id="study"><h3>把经文带进生命</h3><p class="study-welcome" id="studyWelcome">先不用急着从这句话里寻找答案。给自己一点时间，带着真实的心来到神的话语面前。</p><div class="study-grid"><div class="study-item"><b>先回到经文：神的话在这里说什么</b><p id="studyMeaning"></p></div><div class="study-item"><b>如果你正经历这些：让真理照亮现实</b><p id="studyLife"></p></div><div class="study-item"><b>今天可以怎样回应：走一小步就好</b><p id="studyApply"></p></div><div class="study-item"><b>一段可以带到神面前的祷告</b><p id="studyPrayer"></p></div><div class="study-item study-story"><b>一段生活里的小故事 · 情境创作</b><p id="studyStory"></p></div></div><p class="study-note">温柔提醒：我们不知道你此刻具体经历了什么，也不会替神宣告祂没有说过的话。以下默想是陪你回到经文、诚实面对生命的邀请。请连同上下文阅读；若正面对伤害、疾病、抑郁或重大困境，也可以向可信任的人和专业人士求助。</p></div>
+<div class="study hidden" id="study"><h3>把经文带进生命</h3><p class="study-welcome" id="studyWelcome">先不用急着从这句话里寻找答案。给自己一点时间，带着真实的心来到神的话语面前。</p><div class="study-grid"><div class="study-item"><b>经文解释 · 放回上下文</b><p id="studyMeaning"></p></div><div class="study-item"><b>给今天的你 · 安慰与盼望</b><p id="studyLife"></p></div><div class="study-item"><b>温柔劝勉 · 今天的一小步</b><p id="studyApply"></p></div><div class="study-item"><b>一段祷告 · 回应神的话</b><p id="studyPrayer"></p></div><div class="study-item study-story"><b>一段生活里的小故事 · 情境创作</b><p id="studyStory"></p></div></div><p class="study-note">温柔提醒：我们不知道你此刻具体经历了什么，也不会替神宣告祂没有说过的话。以下默想先帮助你理解经文，再温柔地连到生活、回应与祷告。请连同上下文阅读；若正面对伤害、疾病、抑郁或重大困境，也可以向可信任的人和专业人士求助。</p></div>
 <div class="actions hidden" id="cardActions"><button class="secondary" id="save">保存到相册 / 下载 PNG</button><button class="secondary" id="copyLink">复制邀请链接</button><button class="secondary" id="copy">复制经文</button></div>
 <div class="count"><span id="count">累计抽取：0 次</span><span>完全随机 · 允许重复</span></div>
 <div class="notice" id="modeNotice">默认使用默认从整本和合本圣经中抽取。网页会在后台准备66卷经文，并优先使用本机缓存。</div>
@@ -89,7 +89,7 @@ function getStudy(v){
  if(notes[v.ref])return notes[v.ref];
  const ref=v.ref||'这段经文';
  return [
- `先别急着把${ref}变成一句给自己的结论。请读它所在的整段经文，留意是谁在说话、对谁说、当时发生什么，以及前后文怎样帮助我们理解。神的话语值得我们认真听，不必急着把它变成答案。`,
+ `这节经文的专门背景说明还在整理中。请先把${ref}放回本章前后文读一遍，留意是谁在说话、对谁说、当时发生什么。不要只凭抽到的单节经文，为自己下结论或把它当作个人处境必然实现的保证。`,
  '如果这节经文触动了你，或让你想起某段经历，可以先允许这种感受存在。也许你正在盼望、疲惫、感恩、困惑，或只是需要一点安静。我们不能仅凭抽到的经文判断你的处境，但可以陪你把真实的心带到神面前。',
  '今天不必做很大的改变。读完本章后，问问自己：这段经文显明神怎样的属性？它安慰我什么、纠正我什么？我今天可以用一个怎样具体而诚实的行动回应？',
  '亲爱的天父，求你帮助我不只读过你的话，也愿意慢慢明白并活出来。求你照顾我此刻真实的处境，在我需要安慰时赐安慰，需要提醒时赐提醒，需要力量时扶持我。阿们。'
