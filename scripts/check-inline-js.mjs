@@ -5,6 +5,7 @@ if (!file) throw new Error('Usage: node check-inline-js.mjs <html-file>');
 const html = fs.readFileSync(file, 'utf8');
 const qrSvg = fs.readFileSync(new URL('../assets/promise-qr.svg', import.meta.url), 'utf8');
 const shareCardSvg = fs.readFileSync(new URL('../assets/share-card.svg', import.meta.url), 'utf8');
+const shareIconPng = fs.readFileSync(new URL('../assets/share-icon.png', import.meta.url));
 const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
 if (!scripts.length) throw new Error('No inline JavaScript found in ' + file);
 for (let i = 0; i < scripts.length; i++) new vm.Script(scripts[i][1], { filename: file + '#script-' + (i + 1) });
@@ -18,11 +19,13 @@ const required = [
   ['ready-card copy', html.includes('经文已准备好')],
   ['centered resource alert', html.includes('top:50vh!important;left:50vw!important') && html.includes('position:fixed!important')],
   ['story disclaimer', html.includes('这是一段情境创作，不是圣经人物或真实见证。')],
+  ['life reflection includes warm practical encouragement', html.includes('一步一步走，也是在前进') && html.includes('你现在的处境，不是你全部的故事') && html.includes('愿你领受从神来的安慰和勇气')],
   ['full reflection snapshot persisted', html.includes('result:{verse:last,study:activeStudy,story:activeStory,welcome:activeWelcome}')],
   ['saved reflection restored without regeneration', html.includes('saved.result||null') && html.includes('showVerse(saved.result?.verse||saved.verse,true,saved.result||null)')],
   ['Bible readiness UI stays hidden', html.includes('id="status" aria-live="polite" hidden') && !html.includes('prepareBible') && !html.includes('和合本已准备好')],
   ['mobile save preview and explicit download', html.includes('长按图片保存到相册') && html.includes('downloadCard')],
-  ['link sharing metadata', html.includes('property="og:title"') && html.includes('property="og:image"')],
+  ['link sharing metadata uses PNG logo and requested subtitle', html.includes('property="og:title"') && html.includes('content="应许之约"') && html.includes('property="og:description" content="邀请你来领取属于你的祝福！"') && html.includes('/assets/share-icon.png') && html.includes('og:image:type" content="image/png"')],
+  ['share icon PNG is valid and square', shareIconPng.subarray(1,4).toString() === 'PNG' && shareIconPng.readUInt32BE(16) === 512 && shareIconPng.readUInt32BE(20) === 512],
   ['sharing button removed and labeled invitation link copied', !html.includes('id="share"') && !html.includes('navigator.share') && html.includes('id="copyLink"') && html.includes('【应许之约｜圣经祝福抽签】') && html.includes("getElementById('copyLink').addEventListener")],
   ['centered large notification', html.includes('left:50%;top:50%;bottom:auto') && html.includes('font-size:17px')],
   ['local centered QR in saved image', html.includes('./assets/promise-qr.svg') && html.includes('drawImage(qr,420,1300,360,360)') && html.includes('ctx.fillRect(0,0,c.width,c.height)') && html.includes('tree(130,315,.65)') && html.includes('bell(1070,350,.68)') && html.includes('deer(150,1110,.65)') && !html.includes('api.qrserver.com')],
