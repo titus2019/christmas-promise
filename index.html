@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f1e8">
+<meta name="theme-color" content="#fff7e5">
 <title>应许之约｜回到圣经，读懂神的话</title>
 <meta name="description" content="一段经文，一次安静阅读。回到圣经本身，在神的话语中思想、回应。">
 <meta property="og:type" content="website">
@@ -16,59 +16,90 @@
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./assets/logo.svg">
 <style>
-:root{color-scheme:light;--ink:#263b32;--muted:#77776b;--green:#24483b;--green-deep:#17362d;--gold:#b9975b;--line:#e5dece;--paper:#fffdf8;--canvas:#f5f1e8;--soft:#eee8da}
+:root{
+ color-scheme:light;
+ --ink:#492b20;--muted:#856b58;--orange:#ed592e;--orange-deep:#cf4524;
+ --sun:#ffc928;--sun-soft:#fff0b8;--cream:#fff9ec;--paper:#fffefa;
+ --peach:#fff0e5;--line:#f1d8bd;--leaf:#648b56;--sky:#dff4f1;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--canvas);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+body{
+ margin:0;color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;
+ background:
+  radial-gradient(ellipse at 8% 4%,#ffe28a 0,transparent 26rem),
+  radial-gradient(ellipse at 94% 13%,#ffd8c0 0,transparent 24rem),
+  linear-gradient(180deg,#fff8e9 0%,#fffaf1 46%,#fff4e8 100%);
+ min-height:100vh;overflow-x:hidden;
+}
 button{font:inherit}
-.page{width:min(760px,calc(100% - 32px));margin:0 auto;padding:24px 0 48px}
-.topbar{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:30px}
-.logo{width:44px;height:44px;object-fit:contain}
-.brand{font-family:"Songti SC",STSong,serif;font-size:25px;letter-spacing:.12em;font-weight:600;color:var(--green-deep)}
-.brand-sub{font-size:11px;color:var(--muted);letter-spacing:.12em;margin-top:-3px}
-.intro{text-align:center;margin:0 auto 26px;max-width:560px}
-.kicker{font-size:11px;letter-spacing:.22em;color:#9a7b48}
-h1{font-family:"Songti SC",STSong,serif;font-size:clamp(28px,6vw,40px);font-weight:500;line-height:1.35;margin:9px 0;color:var(--green-deep)}
-.lead{font-size:14px;color:#727367;margin:8px 0 0}
-.draw-wrap{text-align:center;margin:24px 0 22px}
-.draw{min-width:min(300px,100%);border:0;border-radius:999px;padding:14px 28px;background:var(--green);color:#fff9eb;box-shadow:0 8px 22px #17362d22;cursor:pointer;transition:transform .18s,background .18s}
-.draw:hover{background:var(--green-deep);transform:translateY(-1px)}
-.draw:disabled{opacity:.65;cursor:wait;transform:none}
-.status{font-size:12px;color:var(--muted);min-height:22px;margin-top:10px}
+.page{width:min(780px,calc(100% - 32px));margin:0 auto;padding:25px 0 50px;position:relative}
+.topbar{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 36px;width:max-content;max-width:100%;padding:9px 20px 9px 12px;background:#fffdf5d9;border:1px solid #f6dcae;border-radius:999px;box-shadow:0 7px 22px #a85b2510}
+.logo{width:46px;height:46px;object-fit:contain}
+.brand{font-family:"Songti SC",STSong,serif;font-size:25px;letter-spacing:.1em;font-weight:700;color:#b94726}
+.brand-sub{font-size:11px;color:#9a765d;letter-spacing:.12em;margin-top:-3px}
+.intro{text-align:center;margin:0 auto 25px;max-width:620px;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--sun);color:#68401c;font-size:11px;font-weight:800;letter-spacing:.15em;box-shadow:0 4px 0 #e8aa21}
+h1{font-family:"Songti SC",STSong,serif;font-size:clamp(30px,6.5vw,46px);font-weight:700;line-height:1.32;margin:18px 0 9px;color:#a83e21;letter-spacing:.025em}
+.lead{font-size:14px;color:#795e4b;margin:8px 0 0}
+.draw-wrap{text-align:center;margin:27px 0 25px}
+.draw{
+ min-width:min(310px,100%);border:0;border-radius:999px;padding:15px 30px;
+ background:linear-gradient(135deg,#ff8b43 0%,#f05b2f 58%,#e94c2a 100%);color:#fffdf7;
+ font-size:16px;font-weight:750;letter-spacing:.06em;cursor:pointer;
+ box-shadow:0 7px 0 #c94727,0 13px 28px #ed592e35;transition:transform .18s,box-shadow .18s,filter .18s;
+}
+.draw:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 9px 0 #c94727,0 17px 30px #ed592e38}
+.draw:active{transform:translateY(4px);box-shadow:0 3px 0 #c94727,0 7px 16px #ed592e28}
+.draw:disabled{opacity:.68;cursor:wait;transform:none}
+.status{font-size:12px;color:#a65331;min-height:22px;margin-top:12px;font-weight:600}
 .status[hidden]{display:none}
-.card{position:relative;background:var(--paper);border:1px solid #ded4bf;border-radius:20px;padding:clamp(24px,5vw,44px);box-shadow:0 16px 42px #243b3210;overflow:hidden}
-.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#d7bd86,#9a7b48)}
-.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px}
-.card-label{font-size:11px;letter-spacing:.16em;color:#94784b}
-.version{font-size:11px;color:#a09b8d}
-.verse-text{font-family:"Songti SC",STSong,serif;font-size:clamp(20px,4.2vw,27px);line-height:1.95;white-space:pre-line;margin:26px 0 20px;color:#293f35}
-.verse-text.empty{font-size:18px;color:#858477;text-align:center;margin:40px 0}
-.reference{font-size:14px;color:#8d7042;font-weight:650;text-align:right}
-.card-bottom{margin-top:24px;padding-top:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:#a19a8a;font-size:11px}
-.reading{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px}
-.section-kicker{font-size:11px;letter-spacing:.16em;color:#9a7b48;margin-bottom:8px}
-h2{font-family:"Songti SC",STSong,serif;font-size:21px;font-weight:600;color:var(--green-deep);margin:0 0 12px}
-.reading p,.prayer p{font-size:14px;line-height:1.95;color:#4e5148;margin:0;white-space:pre-line}
-.context{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}
-.context summary{font-size:12px;color:#8a744e;cursor:pointer}
-.context p{margin-top:10px;font-size:12px;color:#77776b;line-height:1.85}
-.prayer{margin-top:18px;padding:24px;background:#edf0e8;border:1px solid #dce3d8;border-radius:18px}
-.prayer h2{margin-bottom:10px}
-.prayer p{color:#435448}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.action{border:1px solid #cfc5b2;background:transparent;color:var(--green);padding:12px 8px;border-radius:12px;cursor:pointer;font-size:13px}
-.action:hover{background:#ebe5d8}
+.card{
+ position:relative;background:var(--paper);border:2px solid #f6cf75;border-radius:25px;
+ padding:clamp(25px,5vw,48px);box-shadow:0 18px 45px #a94d2114,0 4px 0 #f7dfaa;overflow:hidden;
+}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,#ffc928 0%,#ff9b43 48%,#ef5a30 100%)}
+.card:after{content:"✦";position:absolute;right:26px;top:25px;color:#ffd46a;font-size:27px;opacity:.85;pointer-events:none}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #f3dfc9;padding:8px 0 16px}
+.card-label{font-size:11px;letter-spacing:.14em;color:#d45b32;font-weight:800}
+.version{font-size:11px;color:#9b8068;background:#fff4d5;padding:4px 9px;border-radius:999px}
+.verse-text{font-family:"Songti SC",STSong,serif;font-size:clamp(21px,4.4vw,29px);font-weight:600;line-height:1.95;white-space:pre-line;margin:29px 0 22px;color:#4a3024}
+.verse-text.empty{font-size:18px;font-weight:400;color:#a1846b;text-align:center;margin:43px 0}
+.reference{font-size:14px;color:#d4532d;font-weight:800;text-align:right}
+.card-bottom{margin-top:25px;padding-top:14px;border-top:1px solid #f3dfc9;display:flex;justify-content:space-between;gap:12px;color:#a58a73;font-size:11px}
+.reading{margin-top:19px;background:#fff8e8;border:1.5px solid #f4d78d;border-radius:20px;padding:25px;box-shadow:0 8px 24px #a94d2109}
+.section-kicker{font-size:11px;letter-spacing:.16em;color:#d35a30;font-weight:800;margin-bottom:8px}
+h2{font-family:"Songti SC",STSong,serif;font-size:22px;font-weight:700;color:#a94425;margin:0 0 12px}
+.reading p,.prayer p{font-size:14px;line-height:2;color:#584438;margin:0;white-space:pre-line}
+.context{margin-top:15px;border-top:1px solid #f0ddb9;padding-top:13px}
+.context summary{font-size:12px;color:#b65b36;cursor:pointer;font-weight:650}
+.context p{margin-top:10px;font-size:12px;color:#806c5b;line-height:1.9}
+.prayer{margin-top:19px;padding:25px;background:linear-gradient(135deg,#fff0e3 0%,#ffe4d2 100%);border:1.5px solid #f4c5a5;border-radius:20px;box-shadow:0 8px 24px #a94d2109}
+.prayer h2{color:#b84a2b;margin-bottom:10px}
+.prayer p{color:#634638}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:17px}
+.action{border:1.5px solid #efb47c;background:#fffdf6;color:#a94a2c;padding:12px 8px;border-radius:13px;cursor:pointer;font-size:13px;font-weight:700;box-shadow:0 3px 0 #f6dfc7;transition:background .16s,transform .16s}
+.action:hover{background:#fff0d1;transform:translateY(-1px)}
 .actions[hidden],.reading[hidden],.prayer[hidden]{display:none}
-.note{margin:20px auto 0;text-align:center;color:#888779;font-size:11px;line-height:1.8;max-width:590px}
-.footer{text-align:center;margin-top:30px;color:#a0957f;font-family:"Songti SC",STSong,serif;font-size:13px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#1d3e32;color:#fff9ed;padding:11px 18px;border-radius:999px;font-size:13px;box-shadow:0 8px 28px #0002;transition:.2s;z-index:20}
+.note{margin:22px auto 0;text-align:center;color:#967f6d;font-size:11px;line-height:1.9;max-width:600px}
+.footer{text-align:center;margin-top:31px;color:#b46d4b;font-family:"Songti SC",STSong,serif;font-size:13px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#b84929;color:#fffdf7;padding:11px 18px;border-radius:999px;font-size:13px;box-shadow:0 8px 28px #7b351e35;transition:.2s;z-index:20}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.alert{position:fixed;inset:0;background:#15271fcc;display:grid;place-items:center;padding:20px;z-index:30}
+.alert{position:fixed;inset:0;background:#633b29a8;display:grid;place-items:center;padding:20px;z-index:30}
 .alert[hidden]{display:none}
-.alert-panel{width:min(440px,100%);background:var(--paper);border-radius:18px;padding:25px;color:var(--ink);box-shadow:0 20px 60px #0003}
-.alert-panel h2{font-size:20px}.alert-panel p{font-size:13px;color:#626257;line-height:1.8}
-.alert-panel button{width:100%;padding:11px;border:0;border-radius:10px;background:var(--green);color:white;margin-top:8px}
-@media(max-width:540px){.page{width:min(100% - 22px,760px);padding-top:18px}.topbar{margin-bottom:23px}.card{border-radius:16px;padding:23px 19px}.reading,.prayer{padding:20px}.actions{grid-template-columns:1fr}.action{padding:13px}.card-bottom{font-size:10px}}
+.alert-panel{width:min(440px,100%);background:#fffdf6;border:2px solid #f3cb79;border-radius:20px;padding:25px;color:var(--ink);box-shadow:0 20px 60px #66351f35}
+.alert-panel h2{font-size:20px}.alert-panel p{font-size:13px;color:#765e4d;line-height:1.8}
+.alert-panel button{width:100%;padding:12px;border:0;border-radius:12px;background:var(--orange);color:white;margin-top:8px;font-weight:700}
+@media(max-width:540px){
+ .page{width:min(100% - 22px,780px);padding-top:17px}
+ .topbar{margin-bottom:27px}
+ .card{border-radius:19px;padding:24px 19px}
+ .card:after{right:17px;top:20px;font-size:21px}
+ .reading,.prayer{padding:20px;border-radius:17px}
+ .actions{grid-template-columns:1fr}
+ .action{padding:13px}
+ .card-bottom{font-size:10px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -185,167 +216,146 @@ function todayKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth
 function isSentenceEnd(text){return TERMINAL.test(String(text||'').trim())}
 function sameChapter(a,b){return !!a&&!!b&&a.book_code===b.book_code&&a.chapter===b.chapter}
 function selectPassage(rows,anchorIndex){
-  if(!Array.isArray(rows)||!rows.length)throw new Error('经文数据为空');
-  const anchor=rows[anchorIndex];if(!anchor)throw new Error('抽取位置无效');
-  let start=anchorIndex,end=anchorIndex;
-  while(start>0&&sameChapter(rows[start-1],anchor)&&!isSentenceEnd(rows[start-1].text))start--;
-  while(end<rows.length-1&&sameChapter(rows[end+1],anchor)&&!isSentenceEnd(rows[end].text))end++;
-  return {startIndex:start,endIndex:end,rows:rows.slice(start,end+1)};
+ if(!Array.isArray(rows)||!rows.length)throw new Error('经文数据为空');
+ const anchor=rows[anchorIndex];if(!anchor)throw new Error('抽取位置无效');
+ let start=anchorIndex,end=anchorIndex;
+ while(start>0&&sameChapter(rows[start-1],anchor)&&!isSentenceEnd(rows[start-1].text))start--;
+ while(end<rows.length-1&&sameChapter(rows[end+1],anchor)&&!isSentenceEnd(rows[end].text))end++;
+ return {startIndex:start,endIndex:end,rows:rows.slice(start,end+1)};
 }
 function passageReference(rows){
-  const first=rows[0],last=rows[rows.length-1];
-  return first.book+' '+first.chapter+':'+first.verse+(first.verse===last.verse?'':'–'+last.verse);
+ const first=rows[0],last=rows[rows.length-1];
+ return first.book+' '+first.chapter+':'+first.verse+(first.verse===last.verse?'':'–'+last.verse);
 }
 function chooseBook(list){
-  const total=list.reduce((sum,b)=>sum+Number(b.verses),0);
-  let n=Math.floor(Math.random()*total);
-  for(const b of list){n-=Number(b.verses);if(n<0)return b}
-  return list[list.length-1];
+ const total=list.reduce((sum,b)=>sum+Number(b.verses),0);
+ let n=Math.floor(Math.random()*total);
+ for(const b of list){n-=Number(b.verses);if(n<0)return b}
+ return list[list.length-1];
 }
 async function requestText(path,onProgress){
-  let lastError;
-  for(let attempt=1;attempt<=MAX_ATTEMPTS;attempt++){
-    if(onProgress)onProgress(attempt);
-    try{
-      const response=await fetch('./'+path,{cache:'default'});
-      if(!response.ok)throw new Error('HTTP '+response.status);
-      return await response.text();
-    }catch(error){lastError=error;if(attempt<MAX_ATTEMPTS)await new Promise(resolve=>setTimeout(resolve,250*attempt))}
-  }
-  throw new Error((lastError&&lastError.message)||'网络请求失败');
+ let lastError;
+ for(let attempt=1;attempt<=MAX_ATTEMPTS;attempt++){
+  if(onProgress)onProgress(attempt);
+  try{const response=await fetch('./'+path,{cache:'default'});if(!response.ok)throw new Error('HTTP '+response.status);return await response.text()}
+  catch(error){lastError=error;if(attempt<MAX_ATTEMPTS)await new Promise(resolve=>setTimeout(resolve,250*attempt))}
+ }
+ throw new Error((lastError&&lastError.message)||'网络请求失败');
 }
 async function loadCatalog(){
-  if(catalog)return catalog;
-  const data=JSON.parse(await requestText('books.json'));
-  if(!Array.isArray(data)||data.length!==66)throw new Error('书卷索引不完整');
-  catalog=data;return catalog;
+ if(catalog)return catalog;
+ const data=JSON.parse(await requestText('books.json'));
+ if(!Array.isArray(data)||data.length!==66)throw new Error('书卷索引不完整');
+ catalog=data;return catalog;
 }
 async function loadBook(book,onProgress){
-  if(bookCache.has(book.book_code))return bookCache.get(book.book_code);
-  const raw=await requestText('data/books/'+book.book_code+'.jsonl',onProgress);
-  const rows=raw.split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line));
-  if(rows.length!==Number(book.verses))throw new Error(book.book+'经文数量校验失败');
-  bookCache.set(book.book_code,rows);
-  if(bookCache.size>2)bookCache.delete(bookCache.keys().next().value);
-  return rows;
+ if(bookCache.has(book.book_code))return bookCache.get(book.book_code);
+ const raw=await requestText('data/books/'+book.book_code+'.jsonl',onProgress);
+ const rows=raw.split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line));
+ if(rows.length!==Number(book.verses))throw new Error(book.book+'经文数量校验失败');
+ bookCache.set(book.book_code,rows);
+ if(bookCache.size>2)bookCache.delete(bookCache.keys().next().value);
+ return rows;
 }
 function buildContext(rows,start,end){
-  const current=rows.slice(start,end+1).map(r=>r.text).join(' ');
-  const before=rows[start-1]&&sameChapter(rows[start-1],rows[start])?rows[start-1].text:'';
-  const after=rows[end+1]&&sameChapter(rows[end+1],rows[end])?rows[end+1].text:'';
-  return {current,before,after};
+ const current=rows.slice(start,end+1).map(r=>r.text).join(' ');
+ const before=rows[start-1]&&sameChapter(rows[start-1],rows[start])?rows[start-1].text:'';
+ const after=rows[end+1]&&sameChapter(rows[end+1],rows[end])?rows[end+1].text:'';
+ return {current,before,after};
 }
 function noteFor(passage){
-  const keys=Object.keys(CURATED_NOTES);
-  const exact=keys.find(key=>key===passage.ref);
-  if(exact)return {explanation:CURATED_NOTES[exact][0],prayer:CURATED_NOTES[exact][3],curated:true};
-  const note=keys.find(key=>{
-    const match=key.match(/^(.*?)\s+(\d+):(\d+)(?:-(\d+))?$/);
-    if(!match)return false;
-    return match[1]===passage.book&&Number(match[2])===passage.chapter&&passage.startVerse<=Number(match[3])&&passage.endVerse>=Number(match[match.length-1]||match[3]);
-  });
-  if(note)return {explanation:CURATED_NOTES[note][0],prayer:CURATED_NOTES[note][3],curated:true};
-  const context=passage.context;
-  const lines=[];
-  if(context.before)lines.push('上文：'+context.before);
-  lines.push('本段：'+passage.text.replace(/\n/g,' '));
-  if(context.after)lines.push('下文：'+context.after);
-  return {
-    explanation:'这段经文的专门释义尚未完成编审。为避免只凭几节经文作出不准确的解释，这里不自动拼凑结论。先连同前后文阅读，留意是谁在说话、对谁说，以及本段与整章主题的关系。',
-    prayer:'亲爱的天父，求你帮助我认真读你的话，不只凭自己的感受理解经文。求圣灵引导我明白真理，也赐我一颗愿意受教、愿意回应的心。求你帮助我把所读的话语存在心里，在生活中学习遵行。奉主耶稣基督的圣名祷告，阿们。',
-    curated:false,
-    contextText:lines.join('\n\n')
-  };
+ const keys=Object.keys(CURATED_NOTES);
+ const exact=keys.find(key=>key===passage.ref);
+ if(exact)return {explanation:CURATED_NOTES[exact][0],prayer:CURATED_NOTES[exact][3],curated:true};
+ const note=keys.find(key=>{
+  const match=key.match(/^(.*?)\s+(\d+):(\d+)(?:-(\d+))?$/);
+  if(!match)return false;
+  return match[1]===passage.book&&Number(match[2])===passage.chapter&&passage.startVerse<=Number(match[3])&&passage.endVerse>=Number(match[match.length-1]||match[3]);
+ });
+ if(note)return {explanation:CURATED_NOTES[note][0],prayer:CURATED_NOTES[note][3],curated:true};
+ const context=passage.context;
+ const lines=[];
+ if(context.before)lines.push('上文：'+context.before);
+ lines.push('本段：'+passage.text.replace(/\n/g,' '));
+ if(context.after)lines.push('下文：'+context.after);
+ return {
+  explanation:'这段经文的专门释义尚未完成编审。为避免只凭几节经文作出不准确的解释，这里不自动拼凑结论。先连同前后文阅读，留意是谁在说话、对谁说，以及本段与整章主题的关系。',
+  prayer:'亲爱的天父，求你帮助我认真读你的话，不只凭自己的感受理解经文。求圣灵引导我明白真理，也赐我一颗愿意受教、愿意回应的心。求你帮助我把所读的话语存在心里，在生活中学习遵行。奉主耶稣基督的圣名祷告，阿们。',
+  curated:false,contextText:lines.join('\n\n')
+ };
 }
 function makePassage(rows,selection){
-  const picked=selection.rows;
-  const first=picked[0],last=picked[picked.length-1];
-  const text=picked.map(row=>row.text).join('\n');
-  const ref=passageReference(picked);
-  const context=buildContext(rows,selection.startIndex,selection.endIndex);
-  return {book:first.book,bookCode:first.book_code,chapter:first.chapter,startVerse:first.verse,endVerse:last.verse,ref,text,context};
+ const picked=selection.rows,first=picked[0],last=picked[picked.length-1];
+ const text=picked.map(row=>row.text).join('\n'),ref=passageReference(picked);
+ const context=buildContext(rows,selection.startIndex,selection.endIndex);
+ return {book:first.book,bookCode:first.book_code,chapter:first.chapter,startVerse:first.verse,endVerse:last.verse,ref,text,context};
 }
 function setStatus(message){$('status').hidden=!message;$('status').textContent=message||''}
 function showAlert(title,message){$('alertTitle').textContent=title;$('alertText').textContent=message;$('alert').hidden=false}
 function notify(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>$('toast').classList.remove('show'),2200)}
 function saveRecord(){
-  if(!lastResult)return;
-  try{localStorage.setItem('promise-redesign-record',JSON.stringify({date:todayKey(),count:drawCount,result:lastResult}))}catch(e){}
+ if(!lastResult)return;
+ try{localStorage.setItem('promise-redesign-record',JSON.stringify({date:todayKey(),count:drawCount,result:lastResult}))}catch(e){}
 }
 function renderResult(result,restoring=false){
-  lastResult=result;
-  $('verseText').classList.remove('empty');
-  $('verseText').textContent='“'+result.text+'”';
-  $('reference').textContent=result.ref;
-  $('explanation').textContent=result.explanation;
-  $('prayerText').textContent=result.prayer;
-  $('reading').hidden=false;$('prayer').hidden=false;$('actions').hidden=false;
-  if(result.contextText){$('contextDetails').hidden=false;$('contextText').textContent=result.contextText}
-  else{$('contextDetails').hidden=true;$('contextText').textContent=''}
-  if(!restoring)drawCount++;
-  saveRecord();
-  $('draw').textContent='再抽一段经文';
+ lastResult=result;$('verseText').classList.remove('empty');
+ $('verseText').textContent='“'+result.text+'”';$('reference').textContent=result.ref;
+ $('explanation').textContent=result.explanation;$('prayerText').textContent=result.prayer;
+ $('reading').hidden=false;$('prayer').hidden=false;$('actions').hidden=false;
+ if(result.contextText){$('contextDetails').hidden=false;$('contextText').textContent=result.contextText}
+ else{$('contextDetails').hidden=true;$('contextText').textContent=''}
+ if(!restoring)drawCount++;saveRecord();$('draw').textContent='再抽一段经文';
 }
 async function drawPassage(){
-  $('draw').disabled=true;$('draw').textContent='正在读取圣经…';setStatus('正在准备整本和合本经文库…');
-  try{
-    const books=await loadCatalog();
-    const book=chooseBook(books);
-    setStatus('正在读取《'+book.book+'》…');
-    const rows=await loadBook(book,attempt=>{if(attempt>1)setStatus('网络较慢，正在重试…（'+attempt+'/'+MAX_ATTEMPTS+'）')});
-    const anchorIndex=Math.floor(Math.random()*rows.length);
-    const selection=selectPassage(rows,anchorIndex);
-    const passage=makePassage(rows,selection);
-    const note=noteFor(passage);
-    const result={...passage,explanation:note.explanation,prayer:note.prayer,curated:note.curated,contextText:note.contextText||''};
-    renderResult(result);
-    setStatus('');
-  }catch(error){setStatus('经文暂时没有载入，请稍后重试。');showAlert('经文暂时无法载入',error.message||'请检查网络后重试。')}
-  finally{$('draw').disabled=false;$('draw').textContent=lastResult?'再抽一段经文':'开启一段经文'}
+ $('draw').disabled=true;$('draw').textContent='正在读取圣经…';setStatus('正在准备整本和合本经文库…');
+ try{
+  const books=await loadCatalog(),book=chooseBook(books);
+  setStatus('正在读取《'+book.book+'》…');
+  const rows=await loadBook(book,attempt=>{if(attempt>1)setStatus('网络较慢，正在重试…（'+attempt+'/'+MAX_ATTEMPTS+'）')});
+  const selection=selectPassage(rows,Math.floor(Math.random()*rows.length));
+  const passage=makePassage(rows,selection),note=noteFor(passage);
+  renderResult({...passage,explanation:note.explanation,prayer:note.prayer,curated:note.curated,contextText:note.contextText||''});
+  setStatus('');
+ }catch(error){setStatus('经文暂时没有载入，请稍后重试。');showAlert('经文暂时无法载入',error.message||'请检查网络后重试。')}
+ finally{$('draw').disabled=false;$('draw').textContent=lastResult?'再抽一段经文':'开启一段经文'}
 }
 function restoreRecord(){
-  try{
-    const saved=JSON.parse(localStorage.getItem('promise-redesign-record')||'null');
-    if(saved&&saved.date===todayKey()&&saved.result){drawCount=Number(saved.count)||0;renderResult(saved.result,true)}
-  }catch(e){}
+ try{const saved=JSON.parse(localStorage.getItem('promise-redesign-record')||'null');if(saved&&saved.date===todayKey()&&saved.result){drawCount=Number(saved.count)||0;renderResult(saved.result,true)}}catch(e){}
 }
 function copyText(text){
-  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text);
-  return Promise.reject(new Error('当前浏览器不支持自动复制'));
+ if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text);
+ return Promise.reject(new Error('当前浏览器不支持自动复制'));
 }
 $('draw').addEventListener('click',drawPassage);
 $('alertClose').addEventListener('click',()=>$('alert').hidden=true);
 $('copy').addEventListener('click',async()=>{
-  if(!lastResult)return;
-  const text=lastResult.text+'\n—— '+lastResult.ref+'\n\n'+lastResult.explanation+'\n\n祷告：'+lastResult.prayer;
-  try{await copyText(text);notify('经文、解释和祷告已复制')}catch(e){prompt('请复制经文、解释和祷告',text)}
+ if(!lastResult)return;
+ const text=lastResult.text+'\n—— '+lastResult.ref+'\n\n'+lastResult.explanation+'\n\n祷告：'+lastResult.prayer;
+ try{await copyText(text);notify('经文、解释和祷告已复制')}catch(e){prompt('请复制经文、解释和祷告',text)}
 });
 $('share').addEventListener('click',async()=>{
-  const url='https://titus2019.github.io/christmas-promise/';
-  const shareData={title:'应许之约',text:lastResult?'我在「应许之约」读到一段经文，邀请你也来读一读。':'邀请你来「应许之约」读一段圣经。',url};
-  try{if(navigator.share)await navigator.share(shareData);else{await copyText(shareData.text+'\n'+url);notify('邀请链接已复制')}}catch(e){if(e.name!=='AbortError')try{await copyText(shareData.text+'\n'+url);notify('邀请链接已复制')}catch(ignore){showAlert('分享链接',url)}}
+ const url='https://titus2019.github.io/christmas-promise/';
+ const shareData={title:'应许之约',text:lastResult?'我在「应许之约」读到一段经文，邀请你也来读一读。':'邀请你来「应许之约」读一段圣经。',url};
+ try{if(navigator.share)await navigator.share(shareData);else{await copyText(shareData.text+'\n'+url);notify('邀请链接已复制')}}catch(e){if(e.name!=='AbortError')try{await copyText(shareData.text+'\n'+url);notify('邀请链接已复制')}catch(ignore){showAlert('分享链接',url)}}
 });
 async function saveCard(){
-  if(!lastResult)return;
-  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1680;
-  const ctx=canvas.getContext('2d');
-  const gradient=ctx.createLinearGradient(0,0,1080,1440);gradient.addColorStop(0,'#f8f3e8');gradient.addColorStop(1,'#e9e1d0');ctx.fillStyle=gradient;ctx.fillRect(0,0,1080,1440);
-  ctx.strokeStyle='#b9975b';ctx.lineWidth=3;ctx.strokeRect(34,34,1012,1372);ctx.strokeStyle='#d4c39f';ctx.lineWidth=1;ctx.strokeRect(48,48,984,1344);
-  ctx.textAlign='center';ctx.fillStyle='#24483b';ctx.font='bold 54px "Songti SC",STSong,serif';ctx.fillText('应许之约',540,145);
-  ctx.fillStyle='#927447';ctx.font='24px sans-serif';ctx.fillText('回到圣经 · 读懂神的话',540,194);
-  ctx.strokeStyle='#d4c39f';ctx.beginPath();ctx.moveTo(170,230);ctx.lineTo(910,230);ctx.stroke();
-  ctx.fillStyle='#293f35';ctx.font='42px "Songti SC",STSong,serif';
-  const wrap=(value,maxWidth,font)=>{ctx.font=font;const lines=[];let line='';for(const ch of value){if(ctx.measureText(line+ch).width>maxWidth&&line){lines.push(line);line=ch}else line+=ch}if(line)lines.push(line);return lines};
-  let size=42;
-  let lines=wrap('“'+lastResult.text.replace(/\n/g,'　')+'”',820,size+'px "Songti SC",STSong,serif');
-  while(lines.length>9&&size>28){size-=2;lines=wrap('“'+lastResult.text.replace(/\n/g,'　')+'”',820,size+'px "Songti SC",STSong,serif')}
-  const lineHeight=Math.round(size*1.55);
-  ctx.font=size+'px "Songti SC",STSong,serif';
-  let y=Math.max(390,720-lines.length*lineHeight/2);
-  lines.forEach(line=>{ctx.fillText(line,540,y);y+=lineHeight});
-  ctx.fillStyle='#8d7042';ctx.font='bold 30px sans-serif';ctx.fillText(lastResult.ref,540,y+38);
-  ctx.fillStyle='#77776b';ctx.font='22px sans-serif';ctx.fillText('扫码阅读圣经 · 应许之约',540,1620);
-  const qr=new Image();qr.onload=()=>{ctx.drawImage(qr,425,1320,230,230);canvas.toBlob(blob=>{if(!blob){showAlert('保存失败','图片生成失败，请重试。');return}const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='应许之约-经文卡片.png';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);notify('经文卡片已生成')},'image/png')};qr.onerror=()=>showAlert('保存失败','二维码载入失败，请刷新页面后重试。');qr.src='./assets/promise-qr.svg';
+ if(!lastResult)return;
+ const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1680;
+ const ctx=canvas.getContext('2d');
+ const gradient=ctx.createLinearGradient(0,0,1080,1440);gradient.addColorStop(0,'#fff4d6');gradient.addColorStop(1,'#ffe3cf');ctx.fillStyle=gradient;ctx.fillRect(0,0,1080,1440);
+ ctx.fillStyle='#fffdf6';ctx.beginPath();ctx.roundRect(56,56,968,1568,42);ctx.fill();
+ ctx.strokeStyle='#f2bd54';ctx.lineWidth=5;ctx.strokeRect(34,34,1012,1612);
+ ctx.textAlign='center';ctx.fillStyle='#b94726';ctx.font='bold 54px "Songti SC",STSong,serif';ctx.fillText('应许之约',540,150);
+ ctx.fillStyle='#a87957';ctx.font='24px sans-serif';ctx.fillText('回到圣经 · 读懂神的话',540,198);
+ ctx.strokeStyle='#f1d8bd';ctx.beginPath();ctx.moveTo(170,238);ctx.lineTo(910,238);ctx.stroke();
+ const wrap=(value,maxWidth,font)=>{ctx.font=font;const lines=[];let line='';for(const ch of value){if(ctx.measureText(line+ch).width>maxWidth&&line){lines.push(line);line=ch}else line+=ch}if(line)lines.push(line);return lines};
+ let size=42,lines=wrap('“'+lastResult.text.replace(/\n/g,'　')+'”',820,size+'px "Songti SC",STSong,serif');
+ while(lines.length>10&&size>28){size-=2;lines=wrap('“'+lastResult.text.replace(/\n/g,'　')+'”',820,size+'px "Songti SC",STSong,serif')}
+ const lineHeight=Math.round(size*1.55);ctx.font=size+'px "Songti SC",STSong,serif';let y=Math.max(390,760-lines.length*lineHeight/2);
+ ctx.fillStyle='#4a3024';lines.forEach(line=>{ctx.fillText(line,540,y);y+=lineHeight});
+ ctx.fillStyle='#d4532d';ctx.font='bold 30px sans-serif';ctx.fillText(lastResult.ref,540,y+40);
+ ctx.fillStyle='#a87957';ctx.font='22px sans-serif';ctx.fillText('扫码阅读圣经 · 应许之约',540,1588);
+ const qr=new Image();qr.onload=()=>{ctx.drawImage(qr,425,1320,230,230);canvas.toBlob(blob=>{if(!blob){showAlert('保存失败','图片生成失败，请重试。');return}const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='应许之约-经文卡片.png';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);notify('经文卡片已生成')},'image/png')};qr.onerror=()=>showAlert('保存失败','二维码载入失败，请刷新页面后重试。');qr.src='./assets/promise-qr.svg';
 }
 $('save').addEventListener('click',saveCard);
 window.addEventListener('load',restoreRecord);
