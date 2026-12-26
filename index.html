@@ -138,9 +138,9 @@ h2{font-family:"Songti SC",STSong,serif;font-size:23px;font-weight:750;color:#96
   </article>
   <section class="reading" id="reading" hidden>
     <div class="section-kicker">READ THE WORD</div>
-    <h2>读懂这段经文</h2>
-    <p id="explanation"></p>
-    <details class="context" id="contextDetails"><summary>查看前后文</summary><p id="contextText"></p></details>
+    <h2>读进心里</h2>
+    <p id="reflectionText"></p>
+    <details class="context" id="contextDetails"><summary>经文背景与意思</summary><p id="explanation"></p><p id="contextText"></p></details>
   </section>
   <section class="prayer" id="prayer" hidden>
     <div class="section-kicker">A PRAYER</div>
@@ -278,21 +278,22 @@ function buildContext(rows,start,end){
 function noteFor(passage){
  const keys=Object.keys(CURATED_NOTES);
  const exact=keys.find(key=>key===passage.ref);
- if(exact)return {explanation:CURATED_NOTES[exact][0],prayer:CURATED_NOTES[exact][3],curated:true};
+ if(exact)return {explanation:CURATED_NOTES[exact][0],reflection:CURATED_NOTES[exact][1]+'\n\n'+CURATED_NOTES[exact][2],prayer:CURATED_NOTES[exact][3],curated:true};
  const note=keys.find(key=>{
   const match=key.match(/^(.*?)\s+(\d+):(\d+)(?:-(\d+))?$/);
   if(!match)return false;
   return match[1]===passage.book&&Number(match[2])===passage.chapter&&passage.startVerse<=Number(match[3])&&passage.endVerse>=Number(match[match.length-1]||match[3]);
  });
- if(note)return {explanation:CURATED_NOTES[note][0],prayer:CURATED_NOTES[note][3],curated:true};
+ if(note)return {explanation:CURATED_NOTES[note][0],reflection:CURATED_NOTES[note][1]+'\n\n'+CURATED_NOTES[note][2],prayer:CURATED_NOTES[note][3],curated:true};
  const context=passage.context;
  const lines=[];
  if(context.before)lines.push('上文：'+context.before);
  lines.push('本段：'+passage.text.replace(/\n/g,' '));
  if(context.after)lines.push('下文：'+context.after);
  return {
-  explanation:'这段经文的专门释义尚未完成编审。为避免只凭几节经文作出不准确的解释，这里不自动拼凑结论。先连同前后文阅读，留意是谁在说话、对谁说，以及本段与整章主题的关系。',
-  prayer:'亲爱的天父，求你帮助我认真读你的话，不只凭自己的感受理解经文。求圣灵引导我明白真理，也赐我一颗愿意受教、愿意回应的心。求你帮助我把所读的话语存在心里，在生活中学习遵行。奉主耶稣基督的圣名祷告，阿们。',
+  explanation:'这段经文的背景与释义还没有完成校订。我们不急着替它下结论，也不把个人感受说成经文原意。可以先读读前后文，留意说话的人、听见这话的人，以及这段经文在整章中的位置。',
+  reflection:'这段经文的默想还在整理中。先别急着找一句现成的话安慰自己，慢慢读一遍，看看哪一句让你停了下来。也可以把此刻真实的疑问带到神面前。',
+  prayer:'',
   curated:false,contextText:lines.join('\n\n')
  };
 }
@@ -312,8 +313,8 @@ function saveRecord(){
 function renderResult(result,restoring=false){
  lastResult=result;$('verseText').classList.remove('empty');
  $('verseText').textContent='“'+result.text+'”';$('reference').textContent=result.ref;
- $('explanation').textContent=result.explanation;$('prayerText').textContent=result.prayer;
- $('reading').hidden=false;$('prayer').hidden=false;$('actions').hidden=false;
+ $('reflectionText').textContent=result.reflection||'';$('explanation').textContent=result.explanation||'';$('prayerText').textContent=result.prayer||'';
+ $('reading').hidden=false;$('prayer').hidden=!result.prayer;$('actions').hidden=false;
  if(result.contextText){$('contextDetails').hidden=false;$('contextText').textContent=result.contextText}
  else{$('contextDetails').hidden=true;$('contextText').textContent=''}
  if(!restoring)drawCount++;saveRecord();$('draw').textContent='再抽一段经文';
