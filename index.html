@@ -178,7 +178,7 @@ const CURATED_NOTES={
  '主啊，前面的路我未必看得清。求你使我刚强，也使我谦卑；让我不因害怕停在原地，也不因冲动走偏。求你与我同在，带领我走好今天的路。阿们。']
  };
 const MAX_ATTEMPTS=3;
-const TERMINAL=/[。！？!?]$/;
+const TERMINAL=/[。！？!?][”’」』）】》〉]*$/;
 let catalog=null,bookCache=new Map(),lastResult=null,drawCount=0,activeDate='';
 const $=id=>document.getElementById(id);
 function todayKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
@@ -300,7 +300,6 @@ async function drawPassage(){
     const result={...passage,explanation:note.explanation,prayer:note.prayer,curated:note.curated,contextText:note.contextText||''};
     renderResult(result);
     setStatus('');
-    $('card').scrollIntoView({behavior:'smooth',block:'center'});
   }catch(error){setStatus('经文暂时没有载入，请稍后重试。');showAlert('经文暂时无法载入',error.message||'请检查网络后重试。')}
   finally{$('draw').disabled=false;$('draw').textContent=lastResult?'再抽一段经文':'开启一段经文'}
 }
@@ -319,7 +318,7 @@ $('alertClose').addEventListener('click',()=>$('alert').hidden=true);
 $('copy').addEventListener('click',async()=>{
   if(!lastResult)return;
   const text=lastResult.text+'\n—— '+lastResult.ref+'\n\n'+lastResult.explanation+'\n\n祷告：'+lastResult.prayer;
-  try{await copyText(text);notify('经文、解释和祷告已复制')}catch(e){showAlert('复制失败','请手动选择并复制经文内容。')}
+  try{await copyText(text);notify('经文、解释和祷告已复制')}catch(e){prompt('请复制经文、解释和祷告',text)}
 });
 $('share').addEventListener('click',async()=>{
   const url='https://titus2019.github.io/christmas-promise/';
@@ -328,7 +327,7 @@ $('share').addEventListener('click',async()=>{
 });
 async function saveCard(){
   if(!lastResult)return;
-  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1440;
+  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1680;
   const ctx=canvas.getContext('2d');
   const gradient=ctx.createLinearGradient(0,0,1080,1440);gradient.addColorStop(0,'#f8f3e8');gradient.addColorStop(1,'#e9e1d0');ctx.fillStyle=gradient;ctx.fillRect(0,0,1080,1440);
   ctx.strokeStyle='#b9975b';ctx.lineWidth=3;ctx.strokeRect(34,34,1012,1372);ctx.strokeStyle='#d4c39f';ctx.lineWidth=1;ctx.strokeRect(48,48,984,1344);
@@ -337,11 +336,16 @@ async function saveCard(){
   ctx.strokeStyle='#d4c39f';ctx.beginPath();ctx.moveTo(170,230);ctx.lineTo(910,230);ctx.stroke();
   ctx.fillStyle='#293f35';ctx.font='42px "Songti SC",STSong,serif';
   const wrap=(value,maxWidth,font)=>{ctx.font=font;const lines=[];let line='';for(const ch of value){if(ctx.measureText(line+ch).width>maxWidth&&line){lines.push(line);line=ch}else line+=ch}if(line)lines.push(line);return lines};
-  const lines=wrap('“'+lastResult.text.replace(/\n/g,'　')+'”',800,'42px "Songti SC",STSong,serif');
-  let y=Math.max(390,500-lines.length*68/2);lines.forEach(line=>{ctx.fillText(line,540,y);y+=68});
-  ctx.fillStyle='#8d7042';ctx.font='bold 30px sans-serif';ctx.fillText(lastResult.ref,540,y+35);
-  ctx.fillStyle='#77776b';ctx.font='22px sans-serif';ctx.fillText('扫码阅读圣经 · 应许之约',540,1280);
-  const qr=new Image();qr.onload=()=>{ctx.drawImage(qr,445,1040,190,190);canvas.toBlob(blob=>{if(!blob){showAlert('保存失败','图片生成失败，请重试。');return}const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='应许之约-经文卡片.png';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);notify('经文卡片已生成')},'image/png')};qr.onerror=()=>showAlert('保存失败','二维码载入失败，请刷新页面后重试。');qr.src='./assets/promise-qr.svg';
+  let size=42;
+  let lines=wrap('“'+lastResult.text.replace(/\n/g,'　')+'”',820,size+'px "Songti SC",STSong,serif');
+  while(lines.length>9&&size>28){size-=2;lines=wrap('“'+lastResult.text.replace(/\n/g,'　')+'”',820,size+'px "Songti SC",STSong,serif')}
+  const lineHeight=Math.round(size*1.55);
+  ctx.font=size+'px "Songti SC",STSong,serif';
+  let y=Math.max(390,720-lines.length*lineHeight/2);
+  lines.forEach(line=>{ctx.fillText(line,540,y);y+=lineHeight});
+  ctx.fillStyle='#8d7042';ctx.font='bold 30px sans-serif';ctx.fillText(lastResult.ref,540,y+38);
+  ctx.fillStyle='#77776b';ctx.font='22px sans-serif';ctx.fillText('扫码阅读圣经 · 应许之约',540,1620);
+  const qr=new Image();qr.onload=()=>{ctx.drawImage(qr,425,1320,230,230);canvas.toBlob(blob=>{if(!blob){showAlert('保存失败','图片生成失败，请重试。');return}const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='应许之约-经文卡片.png';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);notify('经文卡片已生成')},'image/png')};qr.onerror=()=>showAlert('保存失败','二维码载入失败，请刷新页面后重试。');qr.src='./assets/promise-qr.svg';
 }
 $('save').addEventListener('click',saveCard);
 window.addEventListener('load',restoreRecord);
