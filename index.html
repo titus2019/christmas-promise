@@ -54,6 +54,9 @@ h1{font-family:"Songti SC",STSong,serif;font-size:clamp(30px,6.5vw,46px);font-we
 .draw:disabled{opacity:.68;cursor:wait;transform:none}
 .status{font-size:14px;color:#81351f;min-height:24px;margin-top:13px;font-weight:700}
 .status[hidden]{display:none}
+.reset-start{display:block;margin:15px auto 0;border:1px solid #d9b99d;background:#fffdf6;color:#76513b;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:650;cursor:pointer;transition:background .16s,transform .16s}
+.reset-start:hover{background:#fff0d1;transform:translateY(-1px)}
+.reset-start[hidden]{display:none}
 .card{
  position:relative;background:var(--paper);border:2px solid #f6cf75;border-radius:25px;
  padding:clamp(25px,5vw,48px);box-shadow:0 18px 45px #a94d2114,0 4px 0 #f7dfaa;overflow:hidden;
@@ -129,6 +132,7 @@ h2{font-family:"Songti SC",STSong,serif;font-size:23px;font-weight:750;color:#96
   <div class="draw-wrap">
     <button class="draw" id="draw" type="button">开启一段经文</button>
     <div class="status" id="status" role="status" aria-live="polite" hidden></div>
+    <button class="reset-start" id="resetStart" type="button" hidden>重新开始 · 清除本次记录</button>
   </div>
   <article class="card" id="card" aria-live="polite">
     <div class="card-top"><span class="card-label">SCRIPTURE · 和合本</span><span class="version">整本圣经</span></div>
@@ -311,7 +315,7 @@ function saveRecord(){
  try{localStorage.setItem('promise-redesign-record',JSON.stringify({date:todayKey(),count:drawCount,result:lastResult}))}catch(e){}
 }
 function renderResult(result,restoring=false){
- lastResult=result;$('verseText').classList.remove('empty');
+ lastResult=result;$('resetStart').hidden=false;$('verseText').classList.remove('empty');
  $('verseText').textContent='“'+result.text+'”';$('reference').textContent=result.ref;
  $('reflectionText').textContent=result.reflection||'';$('explanation').textContent=result.explanation||'';$('prayerText').textContent=result.prayer||'';
  $('reading').hidden=false;$('prayer').hidden=!result.prayer;$('actions').hidden=false;
@@ -335,11 +339,26 @@ async function drawPassage(){
 function restoreRecord(){
  try{const saved=JSON.parse(localStorage.getItem('promise-redesign-record')||'null');if(saved&&saved.date===todayKey()&&saved.result){drawCount=Number(saved.count)||0;renderResult(saved.result,true)}}catch(e){}
 }
+function resetToStart(){
+ // 只清除本网页保存的抽取记录，不清除圣经数据、浏览器资源缓存或其他网站数据。
+ try{localStorage.removeItem('promise-redesign-record')}catch(e){}
+ lastResult=null;drawCount=0;
+ $('verseText').textContent='一段来自圣经的话，正在等你阅读。';
+ $('verseText').classList.add('empty');
+ $('reference').textContent='创世记至启示录 · 共 66 卷';
+ $('reflectionText').textContent='';$('explanation').textContent='';$('contextText').textContent='';$('prayerText').textContent='';
+ $('reading').hidden=true;$('prayer').hidden=true;$('actions').hidden=true;$('contextDetails').hidden=false;
+ $('resetStart').hidden=true;$('draw').textContent='开启一段经文';$('draw').disabled=false;
+ setStatus('');$('alert').hidden=true;
+ window.scrollTo({top:0,behavior:'smooth'});
+ notify('已回到初始页面');
+}
 function copyText(text){
  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text);
  return Promise.reject(new Error('当前浏览器不支持自动复制'));
 }
 $('draw').addEventListener('click',drawPassage);
+$('resetStart').addEventListener('click',resetToStart);
 $('alertClose').addEventListener('click',()=>$('alert').hidden=true);
 $('copy').addEventListener('click',async()=>{
  if(!lastResult)return;
