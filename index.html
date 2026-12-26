@@ -17,7 +17,7 @@
 <div class="status" id="status" aria-live="polite" hidden></div>
 <button class="draw" id="draw">✦　开启祝福卡片　✦</button>
 <div aria-live="polite" class="card placeholder" id="card"><div class="card-frame"></div><div class="inside"><div class="small">A PROMISE FROM SCRIPTURE</div><div class="verse">一份来自神话语的礼物</div><div class="ref">安静片刻，预备领受</div><p class="blessing">点击上方按钮，开启属于你的祝福卡片。</p></div></div>
-<div class="study hidden" id="study"><h3>把经文带进生命</h3><div class="study-grid"><div class="study-item"><b>温柔劝勉</b><p id="studyApply"></p></div><div class="study-item"><b>一段祷告 · 回应神的话</b><p id="studyPrayer"></p></div><div class="study-item study-story"><b>一段生活里的小故事 · 情境创作</b><p id="studyStory"></p></div></div><p class="study-note">这段劝勉是陪伴读经的默想，不替神宣告祂没有说过的话。你可以按自己的处境慢慢阅读；若正面对伤害、疾病、抑郁或重大困境，也可以向可信任的人和专业人士求助。</p></div>
+<div class="study hidden" id="study"><h3>把经文带进生命</h3><p class="study-welcome" id="studyWelcome"></p><div class="study-grid"><div class="study-item"><b>经文解读 · 先读懂神的话</b><p id="studyMeaning"></p></div><div class="study-item"><b>带进生命 · 此刻可以怎样领受</b><p id="studyApply"></p></div><div class="study-item"><b>今日回应 · 一步具体的行动</b><p id="studyAction"></p></div><div class="study-item"><b>一段祷告 · 回应神的话</b><p id="studyPrayer"></p></div><div class="study-item study-story"><b>生活中的一个片段 · 情境创作</b><p id="studyStory"></p></div></div><p class="study-note">这段劝勉是陪伴读经的默想，不替神宣告祂没有说过的话。你可以按自己的处境慢慢阅读；若正面对伤害、疾病、抑郁或重大困境，也可以向可信任的人和专业人士求助。</p></div>
 <div class="actions hidden" id="cardActions"><button class="secondary" id="save">保存到相册 / 下载 PNG</button><button class="secondary" id="copyLink">复制邀请链接</button><button class="secondary" id="copy">复制经文</button></div>
 <div class="count"><span id="count">累计抽取：0 次</span><span>完全随机 · 允许重复</span></div>
 <div class="notice" id="modeNotice">抽取范围为整本和合本 · 共66卷、31,103节。</div>
@@ -221,7 +221,7 @@ function showVerse(v,restore=false,snapshot=null){
  card.querySelector('.verse').textContent='“'+v.text+'”';card.querySelector('.ref').textContent=v.ref;card.querySelector('.blessing').textContent=v.blessing||'愿这段经文陪你走过今天。';
  if(snapshot&&Array.isArray(snapshot.study)&&snapshot.study.length===4){const current=snapshot.studyVersion===3;activeStudy=current?snapshot.study:getStudy(v);activeStory=current?(snapshot.story||storyFor(v)):storyFor(v);activeWelcome=current?(snapshot.welcome||'愿你带着真实的心回到神的话语面前。'):(window.__studyWelcomeText||'愿你带着真实的心回到神的话语面前。')}
  else{activeStudy=getStudy(v);activeStory=storyFor(v);activeWelcome=window.__studyWelcomeText||'愿你带着真实的心回到神的话语面前。'}
- document.getElementById('studyApply').textContent=activeStudy[1];document.getElementById('studyPrayer').textContent=activeStudy[3];
+ document.getElementById('studyWelcome').textContent=activeWelcome;document.getElementById('studyMeaning').textContent=activeStudy[0];document.getElementById('studyApply').textContent=activeStudy[1];document.getElementById('studyAction').textContent=activeStudy[2];document.getElementById('studyPrayer').textContent=activeStudy[3];
  document.getElementById('studyStory').textContent=activeStory;
  document.getElementById('study').classList.remove('hidden');cardActions.classList.remove('hidden');
  if(!restore)count++;
