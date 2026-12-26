@@ -29,7 +29,7 @@ const required = [
  ['no fabricated life-scene generator', !js.includes('function storyFor') && !html.includes('情境创作')],
  ['no random semantic comfort generator', !js.includes('function storyFor') && !js.includes('specificComfort')],
  ['refresh restores the same daily passage', js.includes('promise-redesign-record') && js.includes('restoreRecord')],
- ['prayer and explanation are distinct', html.includes('读懂这段经文') && html.includes('祷告 · 回应神的话')],
+ ['reflection, explanation, and prayer remain distinct', html.includes('读进心里') && html.includes('经文背景与意思') && html.includes('祷告 · 回应神的话')],
  ['machine disclaimer remains visible', html.includes('机器不能代替神')],
  ['share and save actions exist', html.includes("addEventListener('click',saveCard)") && html.includes("addEventListener('click',async()=>")]
 ];
