@@ -15,6 +15,7 @@ cp "$ROOT/books.json" "$PUBLIC/books.json"
 cp -R "$ROOT/data/books" "$PUBLIC/data/books"
 if [[ -d "$ROOT/assets" ]]; then cp -R "$ROOT/assets" "$PUBLIC/assets"; fi
 if [[ -f "$ROOT/favicon.svg" ]]; then cp "$ROOT/favicon.svg" "$PUBLIC/favicon.svg"; fi
+if [[ -f "$ROOT/share-card.svg" ]]; then cp "$ROOT/share-card.svg" "$PUBLIC/share-card.svg"; fi
 cp "$ROOT/DATASET-LICENSE.md" "$PUBLIC/DATASET-LICENSE.md"
 cp "$ROOT/DEVIATIONS.md" "$PUBLIC/DEVIATIONS.md"
 node "$ROOT/scripts/check-inline-js.mjs" "$ROOT/index.html"
