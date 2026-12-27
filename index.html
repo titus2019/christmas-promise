@@ -12,6 +12,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="favicon.svg">
 <meta name="apple-mobile-web-app-title" content="今日吗哪">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:type" content="website">
 <meta property="og:title" content="今日吗哪">
@@ -335,7 +336,7 @@ function setupScratch(alreadyRevealed){
   after.hidden=true;
   const w=card.offsetWidth, hgt=card.offsetHeight, dpr=Math.min(window.devicePixelRatio||1,2);
   c.width=Math.round(w*dpr); c.height=Math.round(hgt*dpr);
-  const ctx=c.getContext("2d"); ctx.scale(dpr,dpr);
+  const ctx=c.getContext("2d",{willReadFrequently:true}); ctx.scale(dpr,dpr);
   const g=ctx.createLinearGradient(0,0,w,hgt);
   g.addColorStop(0,"#c4c4c4"); g.addColorStop(.5,"#a9a9a9"); g.addColorStop(1,"#bfbfbf");
   ctx.fillStyle=g; ctx.fillRect(0,0,w,hgt);
