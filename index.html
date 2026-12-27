@@ -147,7 +147,7 @@ footer .serif{font-size:15px;color:var(--green)}
     </svg>
     <div class="brand">今日吗哪</div>
     <div class="rule"></div>
-    <h1 class="serif">领受今天的吗哪</h1>
+    <h1 class="serif">安静片刻，再刮开</h1>
   </header>
 
   <!-- 首屏：安静祷告引导 -->
@@ -970,11 +970,7 @@ function restore(){
       const p = PASSAGES.find(x => x.id === saved.id);
       if(p){
         todayPassage = p; todayRevealed = !!saved.revealed;
-        if(/[?&]from=share/.test(location.search)){
-          $("draw").textContent = "查看我今日的吗哪";
-        }else{
-          render(p, true, todayRevealed);
-        }
+        render(p, true, todayRevealed);
         return;
       }
     }
@@ -1015,7 +1011,7 @@ $("share").addEventListener("click", async ()=>{
     try{
       const blob = await new Promise(res => makeCard().toBlob(res, "image/png"));
       if(blob){
-        const file = new File([blob], "今日吗哪-经文卡片.png", {type:"image/png"});
+        const file = new File([blob], "今日吗哪-" + todayKey().replace(/-/g,"") + ".png", {type:"image/png"});
         if(navigator.canShare && navigator.canShare({files:[file]})){
           await navigator.share({title:"今日吗哪", text, url, files:[file]});
           return;
@@ -1242,7 +1238,7 @@ $("save").addEventListener("click", async ()=>{
     if(!isMobile){
       const a = document.createElement("a");
       a.href = canvas.toDataURL("image/jpeg", 0.92);
-      a.download = "今日吗哪.jpg";
+      a.download = "今日吗哪-" + todayKey().replace(/-/g,"") + ".jpg";
       document.body.appendChild(a); a.click(); a.remove();
       notify("卡片已下载到电脑");
       return;
@@ -1251,7 +1247,7 @@ $("save").addEventListener("click", async ()=>{
     if(!inWeChat && navigator.share && navigator.canShare){
       const blob = await new Promise(res => canvas.toBlob(res, "image/jpeg", 0.92));
       if(blob){
-        const file = new File([blob], "今日吗哪.jpg", {type:"image/jpeg"});
+        const file = new File([blob], "今日吗哪-" + todayKey().replace(/-/g,"") + ".jpg", {type:"image/jpeg"});
         if(navigator.canShare({files:[file]})){
           try{ await navigator.share({files:[file]}); return; }
           catch(e){ if(e && e.name === "AbortError") return; }
