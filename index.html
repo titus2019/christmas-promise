@@ -100,7 +100,7 @@ details{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
 summary{cursor:pointer;font-size:14px;color:var(--muted);font-weight:600;padding:4px 0}
 details p{font-size:14px;color:var(--muted);margin:10px 0}
 details .btn{width:auto;padding:11px 22px;font-size:14px;margin-top:8px}
-.source-note{color:#a89a7d;font-size:12px;margin-top:4px;letter-spacing:.2em}
+.source-note{color:#a89a7d;font-size:12px;margin-left:2px}
 footer{text-align:center;margin-top:40px;color:var(--muted);font-size:13px;line-height:2}
 footer .serif{font-size:15px;color:var(--green)}
 /* save preview */
@@ -147,7 +147,7 @@ footer .serif{font-size:15px;color:var(--green)}
     </svg>
     <div class="brand">今日吗哪</div>
     <div class="rule"></div>
-    <h1 class="serif">安静片刻，刮开今天的吗哪</h1>
+    <h1 class="serif">领受今天的吗哪</h1>
   </header>
 
   <!-- 首屏：安静祷告引导 -->
@@ -208,8 +208,7 @@ footer .serif{font-size:15px;color:var(--green)}
 
   <footer>
     <div class="serif">“你的话是我脚前的灯，是我路上的光。”</div>
-    <div>诗篇 119:105</div>
-    <div class="source-note">和合本</div>
+    <div>诗篇 119:105<span class="source-note">（和合本）</span></div>
   </footer>
 </main>
 
@@ -971,7 +970,11 @@ function restore(){
       const p = PASSAGES.find(x => x.id === saved.id);
       if(p){
         todayPassage = p; todayRevealed = !!saved.revealed;
-        $("draw").textContent = "查看我今日的吗哪";
+        if(/[?&]from=share/.test(location.search)){
+          $("draw").textContent = "查看我今日的吗哪";
+        }else{
+          render(p, true, todayRevealed);
+        }
         return;
       }
     }
@@ -1001,6 +1004,11 @@ $("share").addEventListener("click", async ()=>{
   const inWeChat = /micromessenger/i.test(navigator.userAgent);
   if(inWeChat){
     $("shareGuide").hidden = false;
+    return;
+  }
+  const isMobile = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
+  if(!isMobile){
+    notify("邀请文字和链接已复制，可粘贴发送给朋友");
     return;
   }
   if(navigator.share && current){
@@ -1210,7 +1218,7 @@ function makeCard(){
   ctx.textAlign = "left";
   ctx.fillStyle = "#31584a";
   ctx.font = "700 33px 'Songti SC','STSong',serif";
-  ctx.fillText("安静片刻，刮开今天的吗哪", 140, 1175);
+  ctx.fillText("领受今天的吗哪", 140, 1175);
   ctx.fillStyle = "#6f6455";
   ctx.font = "27px sans-serif";
   ctx.fillText("愿这段话成为提醒，", 140, 1245);
@@ -1230,7 +1238,16 @@ $("save").addEventListener("click", async ()=>{
   try{
     const canvas = makeCard();
     const inWeChat = /micromessenger/i.test(navigator.userAgent);
-    // 微信外：调系统面板，选「保存图片」直达相册
+    const isMobile = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
+    if(!isMobile){
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/jpeg", 0.92);
+      a.download = "今日吗哪.jpg";
+      document.body.appendChild(a); a.click(); a.remove();
+      notify("卡片已下载到电脑");
+      return;
+    }
+    // 微信外移动端：调系统面板，选「保存图片」直达相册
     if(!inWeChat && navigator.share && navigator.canShare){
       const blob = await new Promise(res => canvas.toBlob(res, "image/jpeg", 0.92));
       if(blob){
