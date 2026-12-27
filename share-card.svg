@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#faf0da"/><stop offset="1" stop-color="#e9d9b4"/></linearGradient></defs>
+<rect width="800" height="800" fill="url(#sky)"/>
+<circle cx="620" cy="150" r="48" fill="#eec96f"/>
+<path d="M0 800 L0 620 Q200 560 400 610 T800 600 L800 800 Z" fill="#9db29a" opacity=".6"/>
+<path d="M0 800 L0 690 Q220 640 440 680 T800 670 L800 800 Z" fill="#6f8f74" opacity=".65"/>
+<path d="M0 800 L0 745 Q260 705 520 735 T800 730 L800 800 Z" fill="#31584a"/>
+<text x="400" y="300" text-anchor="middle" font-family="'Songti SC','STSong',serif" font-size="76" font-weight="700" fill="#234236">今 日 吗 哪</text>
+<line x1="340" y1="345" x2="460" y2="345" stroke="#b98a3e" stroke-width="3"/>
+<g transform="translate(316,400) scale(1.5)">
+<path d="M28 52 L6 64 L12 50 L4 44 L22 42 L36 38 Z" fill="#7d9b84"/>
+<ellipse cx="52" cy="46" rx="30" ry="15" fill="#7d9b84" transform="rotate(-12 52 46)"/>
+<circle cx="80" cy="32" r="10" fill="#7d9b84"/>
+<path d="M89 30 L100 34 L89 38 Z" fill="#b98a3e"/>
+<path d="M36 52 C32 30 46 14 68 8 C64 26 56 42 46 52 C42 56 38 56 36 52 Z" fill="#31584a" opacity=".55"/>
+<circle cx="83" cy="30" r="2" fill="#fffdf7"/>
+<path d="M99 36 Q110 40 114 48" stroke="#6f8f74" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<ellipse cx="106" cy="38" rx="7" ry="3" fill="#6f8f74" transform="rotate(-30 106 38)"/>
+<ellipse cx="113" cy="47" rx="7" ry="3" fill="#6f8f74" transform="rotate(25 113 47)"/>
+</g>
+<text x="400" y="585" text-anchor="middle" font-family="'Songti SC','STSong',serif" font-size="44" font-weight="600" fill="#31584a">祷告后，领受经文</text>
+</svg>
