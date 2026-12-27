@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f1e3">
-<meta name="description" content="今日吗哪：祷告后，轻轻刮开，领受一段圣经经文，配背景、默想与祷告。每天一段，陪你走过今天。">
-<meta name="keywords" content="今日吗哪,圣经经文,每日经文,灵修,祷告,和合本">
+<meta name="description" content="今日吗哪：每天一段话，安静片刻，轻轻刮开，陪你走过今天。">
+<meta name="keywords" content="今日吗哪,每日一段话,安静片刻">
 <meta name="author" content="今日吗哪">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://titus2019.github.io/christmas-promise/">
@@ -15,14 +15,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:type" content="website">
 <meta property="og:title" content="今日吗哪">
-<meta property="og:description" content="祷告后，领受经文。">
+<meta property="og:description" content="每天一段话，安静片刻，轻轻刮开，陪你走过今天。">
 <meta property="og:url" content="https://titus2019.github.io/christmas-promise/">
 <meta property="og:image" content="https://titus2019.github.io/christmas-promise/share-card.svg">
 <meta property="og:site_name" content="今日吗哪">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="今日吗哪｜祷告后领受经文">
-<meta name="twitter:description" content="祷告后，轻轻刮开，领受一段圣经经文。每天一段，陪你走过今天。">
+<meta name="twitter:description" content="每天一段话，安静片刻，轻轻刮开，陪你走过今天。">
 <meta name="twitter:image" content="https://titus2019.github.io/christmas-promise/share-card.svg">
 <title>今日吗哪｜祷告后领受经文</title>
 <style>
@@ -210,9 +210,9 @@ footer .serif{font-size:15px;color:var(--green)}
 <div class="modal" id="saveModal" hidden role="dialog" aria-modal="true" aria-labelledby="saveTitle">
   <div class="modal-panel">
     <h2 id="saveTitle" class="serif">经文卡片已生成</h2>
-    <p>手机可长按图片保存到相册，也可以点下方按钮下载。</p>
+    <p>长按图片，选择「保存图片」即可存到相册。</p>
     <img id="saveImg" alt="今日吗哪经文卡片预览">
-    <a class="btn" id="downloadCard" download="今日吗哪-经文卡片.png" style="text-decoration:none">下载 PNG 图片</a>
+    <a class="btn" id="downloadCard" download="今日吗哪.jpg" style="text-decoration:none">下载图片</a>
     <button class="ghost" id="closeSave" type="button">关闭</button>
   </div>
 </div>
@@ -842,6 +842,8 @@ const PASSAGES = [
 const $ = id => document.getElementById(id);
 const STORE_KEY = "promise-v2-record";
 let current = null;
+let todayPassage = null;
+let todayRevealed = false;
 let saveUrl = null;
 
 function todayKey(){
@@ -952,7 +954,8 @@ function setupScratch(alreadyRevealed){
   c.onpointerup=c.onpointercancel=()=>{ drawing=false; last=null; checkCleared(); };
 }
 function draw(){
-  render(pick(current && current.id), false);
+  if(todayPassage){ render(todayPassage, true, todayRevealed); }
+  else { render(pick(current && current.id), false); }
   window.scrollTo({top:0, behavior:"smooth"});
 }
 function restore(){
@@ -960,7 +963,11 @@ function restore(){
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
     if(saved && saved.date === todayKey()){
       const p = PASSAGES.find(x => x.id === saved.id);
-      if(p){ render(p, true, !!saved.revealed); return; }
+      if(p){
+        todayPassage = p; todayRevealed = !!saved.revealed;
+        $("draw").textContent = "查看我今日的吗哪";
+        return;
+      }
     }
   }catch(e){}
 }
@@ -981,10 +988,9 @@ async function copyText(text){
 
 /* 分享 */
 $("share").addEventListener("click", async ()=>{
-  const url = "https://titus2019.github.io/christmas-promise/";
-  const text = "【今日吗哪｜祷告后领受经文】\n"
-    + (current ? "我今天领受了「" + current.ref_zh + "」，\n" : "")
-    + "邀请你也安静片刻，祷告后刮开属于你的那一段：\n" + url;
+  const url = "https://titus2019.github.io/christmas-promise/?from=share";
+  const text = "【今日吗哪】今天刮开的这段话，好像是说给我听的。\n"
+    + "你也来刮开看看，今天会遇见哪一段：\n" + url;
   await copyText(text);
   const inWeChat = /micromessenger/i.test(navigator.userAgent);
   if(inWeChat){
@@ -1211,11 +1217,23 @@ function makeCard(){
   ctx.fillText("扫码领受经文", W - 140 - 95, 1352);
   return c;
 }
-$("save").addEventListener("click", ()=>{
+$("save").addEventListener("click", async ()=>{
   if(!current) return;
   try{
     const canvas = makeCard();
-    const dataUrl = canvas.toDataURL("image/png");
+    const inWeChat = /micromessenger/i.test(navigator.userAgent);
+    // 微信外：调系统面板，选「保存图片」直达相册
+    if(!inWeChat && navigator.share && navigator.canShare){
+      const blob = await new Promise(res => canvas.toBlob(res, "image/jpeg", 0.92));
+      if(blob){
+        const file = new File([blob], "今日吗哪.jpg", {type:"image/jpeg"});
+        if(navigator.canShare({files:[file]})){
+          try{ await navigator.share({files:[file]}); return; }
+          catch(e){ if(e && e.name === "AbortError") return; }
+        }
+      }
+    }
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
     $("saveImg").src = dataUrl;
     $("downloadCard").href = dataUrl;
     $("saveModal").hidden = false;
