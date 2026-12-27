@@ -21,10 +21,10 @@
 <meta property="og:site_name" content="今日吗哪">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="今日吗哪｜祷告后领受经文">
+<meta name="twitter:title" content="今日吗哪｜每天一段，陪你走过今天">
 <meta name="twitter:description" content="每天一段话，安静片刻，轻轻刮开，陪你走过今天。">
 <meta name="twitter:image" content="https://titus2019.github.io/christmas-promise/share-card.svg">
-<title>今日吗哪｜祷告后领受经文</title>
+<title>今日吗哪｜每天一段，陪你走过今天</title>
 <style>
 :root{
   color-scheme:light;
@@ -100,6 +100,7 @@ details{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
 summary{cursor:pointer;font-size:14px;color:var(--muted);font-weight:600;padding:4px 0}
 details p{font-size:14px;color:var(--muted);margin:10px 0}
 details .btn{width:auto;padding:11px 22px;font-size:14px;margin-top:8px}
+.source-note{color:#a89a7d;font-size:12px;margin-top:4px;letter-spacing:.2em}
 footer{text-align:center;margin-top:40px;color:var(--muted);font-size:13px;line-height:2}
 footer .serif{font-size:15px;color:var(--green)}
 /* save preview */
@@ -122,6 +123,10 @@ footer .serif{font-size:15px;color:var(--green)}
 .fade{animation:fade .55s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:540px){.actions{grid-template-columns:1fr}.page{width:calc(100% - 28px)}}
+.loading{position:fixed;inset:0;background:rgba(35,42,36,.55);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fdfaf2;font-size:15px;letter-spacing:.1em}
+.loading[hidden]{display:none}
+.spinner{width:44px;height:44px;border-radius:50%;border:4px solid rgba(253,250,242,.3);border-top-color:#e9c46a;animation:spin .8s linear infinite;margin-bottom:16px}
+@keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -142,7 +147,7 @@ footer .serif{font-size:15px;color:var(--green)}
     </svg>
     <div class="brand">今日吗哪</div>
     <div class="rule"></div>
-    <h1 class="serif">祷告后，领受经文</h1>
+    <h1 class="serif">安静片刻，刮开今天的吗哪</h1>
   </header>
 
   <!-- 首屏：安静祷告引导 -->
@@ -164,7 +169,7 @@ footer .serif{font-size:15px;color:var(--green)}
       <p class="verse serif" id="verseText"></p>
       <div class="ref serif" id="verseRef"></div>
       <p class="today-note" id="todayNote"></p>
-      <canvas id="scratch" aria-label="刮开涂层，领受经文"></canvas>
+      <canvas id="scratch" aria-label="刮开涂层，看今天这段"></canvas>
     </article>
     <div id="afterReveal" hidden>
 
@@ -203,7 +208,8 @@ footer .serif{font-size:15px;color:var(--green)}
 
   <footer>
     <div class="serif">“你的话是我脚前的灯，是我路上的光。”</div>
-    <div>诗篇 119:105 · 经文采用 1919 年《和合本》</div>
+    <div>诗篇 119:105</div>
+    <div class="source-note">和合本</div>
   </footer>
 </main>
 
@@ -212,7 +218,6 @@ footer .serif{font-size:15px;color:var(--green)}
     <h2 id="saveTitle" class="serif">经文卡片已生成</h2>
     <p>长按图片，选择「保存图片」即可存到相册。</p>
     <img id="saveImg" alt="今日吗哪经文卡片预览">
-    <a class="btn" id="downloadCard" download="今日吗哪.jpg" style="text-decoration:none">下载图片</a>
     <button class="ghost" id="closeSave" type="button">关闭</button>
   </div>
 </div>
@@ -222,6 +227,7 @@ footer .serif{font-size:15px;color:var(--green)}
   <p class="share-sub">邀请文案已复制，也可以直接粘贴发送给朋友。<br>或先保存经文卡片发图片，朋友扫码就能自己领受。</p>
   <button class="ghost" id="closeGuide" type="button" style="color:#f3e8cf">知道了</button>
 </div>
+<div class="loading" id="loading" hidden><div class="spinner"></div><p>正在生成卡片…</p></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -928,7 +934,7 @@ function setupScratch(alreadyRevealed){
   ctx.font='700 16px system-ui,"PingFang SC",sans-serif';
   ctx.fillText("今 日 吗 哪", w/2, hgt/2-30);
   ctx.font='700 24px "Songti SC","STSong",serif';
-  ctx.fillText("轻轻刮开，领受经文", w/2, hgt/2+14);
+  ctx.fillText("轻轻刮开，看今天这段", w/2, hgt/2+14);
   ctx.font='13px system-ui,sans-serif'; ctx.fillStyle="rgba(43,43,43,.7)";
   ctx.fillText("✦", w/2, hgt/2+42);
   let drawing=false,last=null,moves=0;
@@ -1204,21 +1210,23 @@ function makeCard(){
   ctx.textAlign = "left";
   ctx.fillStyle = "#31584a";
   ctx.font = "700 33px 'Songti SC','STSong',serif";
-  ctx.fillText("祷告后，领受经文", 140, 1175);
+  ctx.fillText("安静片刻，刮开今天的吗哪", 140, 1175);
   ctx.fillStyle = "#6f6455";
   ctx.font = "27px sans-serif";
-  ctx.fillText("愿这段经文成为提醒，", 140, 1245);
-  ctx.fillText("请在祷告中分辨", 140, 1297);
+  ctx.fillText("愿这段话成为提醒，", 140, 1245);
+  ctx.fillText("请安静分辨", 140, 1297);
 
   drawQR(ctx, W - 140 - 190, 1115, 190);
   ctx.textAlign = "center";
   ctx.fillStyle = "#31584a";
   ctx.font = "700 25px sans-serif";
-  ctx.fillText("扫码领受经文", W - 140 - 95, 1352);
+  ctx.fillText("扫码刮开看看", W - 140 - 95, 1352);
   return c;
 }
 $("save").addEventListener("click", async ()=>{
   if(!current) return;
+  $("loading").hidden = false;
+  await new Promise(r => requestAnimationFrame(() => setTimeout(r, 30)));
   try{
     const canvas = makeCard();
     const inWeChat = /micromessenger/i.test(navigator.userAgent);
@@ -1235,15 +1243,11 @@ $("save").addEventListener("click", async ()=>{
     }
     const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
     $("saveImg").src = dataUrl;
-    $("downloadCard").href = dataUrl;
     $("saveModal").hidden = false;
   }catch(e){
     notify("图片生成失败，请截图保存，或换个浏览器重试");
-  }
-});
-$("downloadCard").addEventListener("click", ()=>{
-  if(/micromessenger/i.test(navigator.userAgent)){
-    notify("微信内请长按上方图片保存到相册");
+  }finally{
+    $("loading").hidden = true;
   }
 });
 $("closeSave").addEventListener("click", ()=>{ $("saveModal").hidden = true; });
