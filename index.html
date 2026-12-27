@@ -147,7 +147,7 @@ footer .serif{font-size:15px;color:var(--green)}
     </svg>
     <div class="brand">今日吗哪</div>
     <div class="rule"></div>
-    <h1 class="serif">安静片刻，再刮开</h1>
+    <h1 class="serif" id="pageTitle">安静片刻，再刮开</h1>
   </header>
 
   <!-- 首屏：安静祷告引导 -->
@@ -867,6 +867,7 @@ function pick(excludeId){
 function render(p, restored, alreadyRevealed){
   current = p;
   $("intro").hidden = true;
+  $("pageTitle").textContent = alreadyRevealed ? "这是今天的吗哪" : "轻轻刮开";
   const result = $("result");
   result.hidden = false;
   result.classList.remove("fade"); void result.offsetWidth; result.classList.add("fade");
@@ -878,7 +879,7 @@ function render(p, restored, alreadyRevealed){
   });
   $("verseText").textContent = "“" + p.text + "”";
   $("verseRef").textContent = "—— " + p.ref_zh;
-  $("todayNote").textContent = restored ? "这是你今天领受的经文。" : "";
+  $("todayNote").textContent = "";
   $("backgroundText").textContent = p.background;
   $("reflectionText").textContent = p.reflection;
   $("prayerText").textContent = p.prayer;
@@ -890,6 +891,7 @@ function render(p, restored, alreadyRevealed){
 let scratchDone=false;
 function revealPassage(){
   if(scratchDone) return; scratchDone=true;
+  $("pageTitle").textContent = "这是今天的吗哪";
   const c=$("scratch"); c.classList.add("done");
   const card=$("verseCard");
   const fromH=card.offsetHeight;
