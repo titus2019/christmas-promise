@@ -11,6 +11,7 @@ fi
 touch "$PUBLIC/.nojekyll"
 node "$ROOT/scripts/generate-qr.mjs"
 cp "$ROOT/index.html" "$PUBLIC/index.html"
+if [[ -f "$ROOT/passages.json" ]]; then cp "$ROOT/passages.json" "$PUBLIC/passages.json"; fi
 cp "$ROOT/books.json" "$PUBLIC/books.json"
 cp -R "$ROOT/data/books" "$PUBLIC/data/books"
 if [[ -d "$ROOT/assets" ]]; then cp -R "$ROOT/assets" "$PUBLIC/assets"; fi

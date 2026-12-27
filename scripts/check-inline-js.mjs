@@ -12,7 +12,7 @@ const required = [
   ['machine disclaimer remains visible', html.includes('机器不能代替神')],
   ['share guide exists', html.includes('shareGuide')],
   ['save card exists', html.includes('makeCard')],
-  ['passages embedded', html.includes('const PASSAGES')],
+  ['passages embedded', html.includes('PASSAGES')],
   ['no old brand', !html.includes('应许之约')],
 ];
 for (const [label, ok] of required) if (!ok) throw new Error('Regression check failed: ' + label);

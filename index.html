@@ -232,7 +232,7 @@ footer .serif{font-size:15px;color:var(--green)}
 <script>
 "use strict";
 /* 示例数据：字段与正式经文池对齐。经文正文核对自 1919 年和合本结构化数据。 */
-const PASSAGES = [
+let PASSAGES = [
  {
   "id": "ot-01",
   "ref_zh": "创世记 50:20",
@@ -1097,7 +1097,10 @@ function drawDove(ctx, cx, cy, s, color){
   // 身体
   ctx.save(); ctx.rotate(-0.22);
   ctx.beginPath(); ctx.ellipse(0,4,44,21,0,0,Math.PI*2); ctx.fill();
-  ctx.restore();
+  ctx./* 加载完整经文库（381段）；失败则用内嵌36段兜底 */
+fetch("passages.json").then(r=>r.ok?r.json():Promise.reject()).then(rows=>{
+  if(Array.isArray(rows)&&rows.length>36){ PASSAGES=rows; if(!current) restore(); }
+}).catch(()=>{ if(!current) restore(); });
   // 头与喙
   ctx.beginPath(); ctx.arc(40,-14,14,0,Math.PI*2); ctx.fill();
   ctx.fillStyle = "#b98a3e";
