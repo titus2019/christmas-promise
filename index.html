@@ -25,6 +25,17 @@
 <meta name="twitter:description" content="每天一段话，安静片刻，轻轻刮开，陪你走过今天。">
 <meta name="twitter:image" content="https://titus2019.github.io/christmas-promise/share-card.svg">
 <title>今日吗哪｜每天一段，陪你走过今天</title>
+<script>
+/* 首帧前同步判定今日状态，杜绝引导页闪烁 */
+(function(){
+  try{
+    var s=JSON.parse(localStorage.getItem("promise-v2-record")||"null");
+    var d=new Date(), k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    document.documentElement.className=(s&&s.date===k&&s.id)?"state-drawn":"state-intro";
+    if(s&&s.date===k) document.documentElement.dataset.revealed=s.revealed?"1":"";
+  }catch(e){ document.documentElement.className="state-intro"; }
+})();
+</script>
 <style>
 :root{
   color-scheme:light;
@@ -125,6 +136,10 @@ footer .serif{font-size:15px;color:var(--green)}
 @media(max-width:540px){.actions{grid-template-columns:1fr}.page{width:calc(100% - 28px)}}
 .loading{position:fixed;inset:0;background:rgba(35,42,36,.55);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fdfaf2;font-size:15px;letter-spacing:.1em}
 .loading[hidden]{display:none}
+html.state-drawn #intro{display:none!important}
+html.state-intro #intro{display:block}
+html.state-drawn #loading{display:flex!important}
+html.state-ready #loading{display:none!important}
 .spinner{width:44px;height:44px;border-radius:50%;border:4px solid rgba(253,250,242,.3);border-top-color:#e9c46a;animation:spin .8s linear infinite;margin-bottom:16px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -162,22 +177,6 @@ footer .serif{font-size:15px;color:var(--green)}
     <button class="btn" id="draw" type="button">我已安静，抽取经文</button>
   </section>
 
-  <script>
-  /* 同步判断今日是否已抽，避免页面跳转闪烁 */
-  (function(){
-    try{
-      var s=JSON.parse(localStorage.getItem("promise-v2-record")||"null");
-      var d=new Date(), k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-      if(s&&s.date===k){
-        document.getElementById("loadingText").textContent="正在打开今天的吗哪…";
-        document.getElementById("loading").hidden=false;
-        document.getElementById("pageTitle").textContent=s.revealed?"这是今天的吗哪":"轻轻刮开";
-      }else{
-        document.getElementById("intro").hidden=false;
-      }
-    }catch(e){ document.getElementById("intro").hidden=false; }
-  })();
-  </script>
   <!-- 抽取结果 -->
   <div id="result" hidden aria-live="polite">
     <article class="panel verse-card" id="verseCard">
@@ -242,7 +241,7 @@ footer .serif{font-size:15px;color:var(--green)}
   <p class="share-sub">邀请文案已复制，也可以直接粘贴发送给朋友。<br>或先保存经文卡片发图片，朋友扫码就能自己领受。</p>
   <button class="ghost" id="closeGuide" type="button" style="color:#f3e8cf">知道了</button>
 </div>
-<div class="loading" id="loading" hidden><div class="spinner"></div><p id="loadingText">正在生成卡片…</p></div>
+<div class="loading" id="loading" hidden><div class="spinner"></div><p id="loadingText">正在打开今天的吗哪…</p></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -277,8 +276,8 @@ async function loadPassage(id){
   if(!r.ok) throw new Error("passage");
   return await r.json();
 }
-function showLoading(text){ $("loadingText").textContent=text; $("loading").hidden=false; }
-function hideLoading(){ $("loading").hidden=true; }
+function showLoading(text){ $("loadingText").textContent=text; document.documentElement.classList.remove("state-ready"); $("loading").hidden=false; }
+function hideLoading(){ $("loading").hidden=true; document.documentElement.classList.remove("state-drawn"); document.documentElement.classList.add("state-ready"); }
 function render(p, restored, alreadyRevealed){
   current = p;
   $("intro").hidden = true;
@@ -389,6 +388,7 @@ async function draw(){
     notify("网络不太顺畅，请检查后重试");
   }finally{ hideLoading(); }
 }
+if(document.documentElement.classList.contains("state-drawn")) $("pageTitle").textContent = document.documentElement.dataset.revealed ? "这是今天的吗哪" : "轻轻刮开";
 async function restore(){
   try{
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
@@ -401,6 +401,7 @@ async function restore(){
   }catch(e){
     notify("网络不太顺畅，请刷新重试");
   }finally{ hideLoading(); }
+  document.documentElement.className="state-intro";
   $("intro").hidden = false;
 }
 $("draw").addEventListener("click", draw);
